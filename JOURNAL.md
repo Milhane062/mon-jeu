@@ -10,7 +10,7 @@ Le plus récent en haut de chaque section.
 - Étape 0 terminée et validée (2026-12-20).
 - **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
 - **Étape 2 (conception sur papier) validée** (2026-12-20) : don, règle des dons, caractère, ton, époque, première province et enquête v2 (`conception/province1_enquete.md`). Points ouverts pour plus tard : boss, fausse identité, forme du tutoriel, choix facultatif du greffier.
-- **Étape 3 (système d'enquête minimal) codée** : carnet + mur d'indices (option C choisie par Milhane), en attente de test sur son PC.
+- **Étape 3 testée par Milhane** : tout fonctionne. Retours : le carnet doit être plus esthétique (prévu) et **la mécanique de liaison est à revoir** (« c'est le jeu qui trouve les conclusions »). Nouvelles mécaniques proposées, en attente de son choix.
 
 ---
 
