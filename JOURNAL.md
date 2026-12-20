@@ -9,7 +9,7 @@ Le plus récent en haut de chaque section.
 
 - Étape 0 terminée et validée (2026-12-20).
 - **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
-- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère, ton et première province décidés. Reste : le graphe de la première enquête (en commençant par la vérité cachée).
+- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère, ton et première province décidés. Vérité cachée et accroche de la première enquête décidées. En attente : l'époque technologique (armes à feu ou non), puis le graphe complet de l'enquête.
 - Ensuite : étape 2, conception sur papier avec Milhane (aucun code sans validation).
 
 ---
@@ -28,6 +28,9 @@ Le plus récent en haut de chaque section.
 | 2026-12-20 | **Ton : sombre avec des respirations** (option 2) | Ambiance lourde, mais des moments calmes et humains (auberge, marché, complicité, humour sec venant de la fierté du héros). Idée de Milhane : en espion, il fait semblant d'aimer les gens… ou finit par s'attacher à certains. Ce qui choque passe par ce qu'on comprend plus que par ce qu'on montre. |
 | 2026-12-20 | **Première province : la ville-garnison de la frontière** (option A) | Ville proche du front : soldats, réfugiés, profiteurs. Haut placé détestable : le commandant de la garnison, qui détourne les rations des soldats et des réfugiés. Secret : des réfugiés disparaissent (officiellement des « déserteurs »). Ambiance : pluie, boue, bois sombre, lanternes ; palette gris-bleu et brun. C'est aussi l'entrée du héros en Morvane et sa première fausse identité. Doit rester petite (une ville, une dizaine de PNJ, une enquête, un boss). |
 | 2026-12-20 | Provinces suivantes possibles : la ville minière (B) et le port marchand (C) | Gardées pour plus tard, comme arcs avec leurs propres décors. Ville minière : gouverneur des mines, prisonniers d'Aldrenne, effondrement maquillé ; brume, roche, forges ; ocre/noir/orange. Port : marchand qui vend des armes aux deux camps, navire coulé ; brume salée, quais ; vert-de-gris/bleu nuit. |
+| 2026-12-20 | **Première enquête, vérité cachée : l'enrôlement forcé** (option 2) | Les réfugiés valides sont enrôlés sous de faux noms et envoyés en première ligne pour remplacer des soldats morts ; sur le papier les effectifs sont complets et le commandant continue de toucher la solde des morts. Une deuxième couche est prévue : un complice sympathique (à définir). |
+| 2026-12-20 | **Accroche de la première enquête : le meurtre du réfugié** (idée de Milhane) | Un réfugié accuse publiquement le commandant du trafic de rations ; le commandant l'abat froidement, sans se cacher (les corrompus ne se cachent pas). Le héros en est témoin : c'est la naissance de sa haine pour ce premier méchant. L'enquête ne porte donc pas sur « qui a tué » mais sur « où partent les réfugiés » et « comment le faire tomber ». |
+| 2026-12-20 | **Le commandant : un officier parmi tant d'autres, sans don** | Pas très haut placé. Renforce l'idée d'un système : le faire tomber ne règle pas tout. |
 | 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
 | 2026-12-20 | Personnage provisoire = capsule rouge | Remplacée plus tard par le vrai héros. Seul le nœud `Modele` tourne ; le corps physique ne tourne pas (la caméra ne tourne donc qu'avec la souris). |
