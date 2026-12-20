@@ -9,7 +9,7 @@ Le plus récent en haut de chaque section.
 
 - Étape 0 terminée et validée (2026-12-20).
 - **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
-- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère, ton et première province décidés. Vérité cachée et accroche de la première enquête décidées. En attente : l'époque technologique (armes à feu ou non), puis le graphe complet de l'enquête.
+- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère, ton et première province décidés. Vérité cachée, accroche et époque décidées. **Graphe de l'enquête proposé** dans `conception/province1_enquete.md`, en attente de validation par Milhane.
 - Ensuite : étape 2, conception sur papier avec Milhane (aucun code sans validation).
 
 ---
@@ -31,6 +31,8 @@ Le plus récent en haut de chaque section.
 | 2026-12-20 | **Première enquête, vérité cachée : l'enrôlement forcé** (option 2) | Les réfugiés valides sont enrôlés sous de faux noms et envoyés en première ligne pour remplacer des soldats morts ; sur le papier les effectifs sont complets et le commandant continue de toucher la solde des morts. Une deuxième couche est prévue : un complice sympathique (à définir). |
 | 2026-12-20 | **Accroche de la première enquête : le meurtre du réfugié** (idée de Milhane) | Un réfugié accuse publiquement le commandant du trafic de rations ; le commandant l'abat froidement, sans se cacher (les corrompus ne se cachent pas). Le héros en est témoin : c'est la naissance de sa haine pour ce premier méchant. L'enquête ne porte donc pas sur « qui a tué » mais sur « où partent les réfugiés » et « comment le faire tomber ». |
 | 2026-12-20 | **Le commandant : un officier parmi tant d'autres, sans don** | Pas très haut placé. Renforce l'idée d'un système : le faire tomber ne règle pas tout. |
+| 2026-12-20 | **Époque : poudre récente et rare** (type XVIe-XVIIe siècle) | Épée = arme principale ; quelques pistolets et mousquets à un coup, réservés aux officiers et à l'élite. Cohérent avec les décisions précédentes (épée, registres et faux documents, guerre de provinces, port marchand, forges). Le commandant abat le réfugié au pistolet : le seul coup de feu de la ville, l'arme du pouvoir. |
+| 2026-12-20 | Ajouts retenus pour l'accroche | (1) La scène du meurtre sert d'introduction / tutoriel à la mémoire parfaite (principe validé, forme à adapter). (2) Le réfugié tué est de Morvane : première fissure dans la fierté du héros. (3) Seulement la version officielle « légitime défense » ; **le but du héros est de tuer le commandant discrètement**, pas de convaincre l'opinion (ce qui le mettrait en danger). Gardé de côté, non exclu : le dilemme « frapper vite ou rester caché ». |
 | 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
 | 2026-12-20 | Personnage provisoire = capsule rouge | Remplacée plus tard par le vrai héros. Seul le nœud `Modele` tourne ; le corps physique ne tourne pas (la caméra ne tourne donc qu'avec la souris). |
