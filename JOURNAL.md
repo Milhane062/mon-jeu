@@ -7,7 +7,7 @@ Le plus récent en haut de chaque section.
 
 ## Où on en est
 
-- **Étape actuelle : 0 (mise en route)**, en attente de validation par Milhane sur son PC.
+- **Étape 0 terminée et validée** (2026-12-20) : le projet s'ouvre et se lance sur le PC de Milhane.
 - Prochaine étape : 1 (fondations : personnage en 3e personne, caméra, décor de test).
 
 ---
@@ -44,7 +44,7 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 
 ## Reste à faire
 
-- [ ] **Étape 0** : Milhane installe Godot 4.8 sur son PC, ouvre le projet (ZIP GitHub) et confirme que l'écran de démarrage s'affiche.
+- [x] **Étape 0** : validée par Milhane le 2026-12-20 (Godot 4.8 installé, projet importé, écran de démarrage affiché avec F5).
 - [ ] Étape 1 : fondations (personnage, caméra 3e personne, décor de test).
 - [ ] Étape 2 : conception sur papier avec Milhane (don du héros, ton, première province, graphe de la première enquête). Ne pas coder sans validation.
 - [ ] Plus tard : proposer le pipeline images IA vers modèles 3D, en cohérence avec le style C.
@@ -52,6 +52,9 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ---
 
 ## Notes techniques
+
+- Godot peut mettre un moment à afficher le contenu d'un dossier dans sa fenêtre « Importer » : attendre avant de conclure qu'il est vide.
+- À l'ouverture, l'éditeur peut s'afficher sur l'onglet 3D même pour une scène 2D : c'est normal.
 
 - Pour tester : télécharger le dépôt en ZIP sur GitHub (bouton vert « Code » > « Download ZIP », en choisissant la bonne branche), dézipper, puis dans Godot « Importer » > choisir `project.godot`.
 - Branche de travail actuelle : `claude/friendly-noether-068w4n`.
