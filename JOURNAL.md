@@ -9,8 +9,8 @@ Le plus récent en haut de chaque section.
 
 - Étape 0 terminée et validée (2026-12-20).
 - **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
-- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère, ton et première province décidés. Vérité cachée, accroche et époque décidées. **Graphe de l'enquête v2** dans `conception/province1_enquete.md` (retours de Milhane intégrés), en attente de validation.
-- Ensuite : étape 2, conception sur papier avec Milhane (aucun code sans validation).
+- **Étape 2 (conception sur papier) validée** (2026-12-20) : don, règle des dons, caractère, ton, époque, première province et enquête v2 (`conception/province1_enquete.md`). Points ouverts pour plus tard : boss, fausse identité, forme du tutoriel, choix facultatif du greffier.
+- **Prochaine étape : 3 (système d'enquête minimal)**, en attente du choix de présentation (carnet ou mur d'indices).
 
 ---
 
@@ -74,7 +74,8 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 
 - [x] **Étape 0** : validée par Milhane le 2026-12-20 (Godot 4.8 installé, projet importé, écran de démarrage affiché avec F5).
 - [x] **Étape 1** : validée. Retours de Milhane : vitesse de marche bonne, souris et touches OK, comportement de la caméra contre les murs conforme à ce qu'il veut, graphismes OK ; saut trop long → corrigé.
-- [ ] Étape 2 : conception sur papier avec Milhane (don du héros, ton, première province, graphe de la première enquête). Ne pas coder sans validation.
+- [x] **Étape 2** : validée le 2026-12-20 (enquête v2 validée).
+- [ ] Étape 3 : système d'enquête minimal (carnet ou mur d'indices, liaison d'éléments, vérification des déductions).
 - [ ] Plus tard : proposer le pipeline images IA vers modèles 3D, en cohérence avec le style C.
 
 ---

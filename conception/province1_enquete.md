@@ -1,6 +1,6 @@
 # Province 1 : la ville-garnison — conception de l'enquête
 
-> **Statut : PROPOSITION v2, à valider par Milhane.** Rien n'est codé.
+> **Statut : v2 VALIDÉE par Milhane le 2026-12-20.** Rien n'est codé. Les points ouverts (section 8) restent à trancher plus tard.
 > Version 2 : intègre les retours de Milhane du 2026-12-20 (mission de renseignement,
 > enrôlement = information stratégique, guérisseuse et marchand retirés, difficulté modérée).
 > Tous les personnages sont désignés par leur **rôle** : les noms seront choisis plus tard.
