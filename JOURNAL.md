@@ -9,6 +9,7 @@ Le plus récent en haut de chaque section.
 
 - Étape 0 terminée et validée (2026-12-20).
 - **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
+- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons et caractère décidés. Reste : le ton, la première province, le graphe de la première enquête.
 - Ensuite : étape 2, conception sur papier avec Milhane (aucun code sans validation).
 
 ---
@@ -21,11 +22,15 @@ Le plus récent en haut de chaque section.
 | 2026-12-20 | Moteur : Godot 4.8 (version standard, GDScript) | Voir CLAUDE.md, section 2. |
 | 2026-12-20 | Rendu : Forward+ | Le meilleur rendu de Godot pour la 3D (ombres, lumières). Si un PC de la fac est trop faible, Godot bascule automatiquement en mode compatibilité. |
 | 2026-12-20 | Textes : système de traduction de Godot (`localisation/textes.csv`) | Aucun texte en dur dans le code : on utilise `tr("CLE")`. Seule la colonne `fr` existe pour l'instant. |
+| 2026-12-20 | **Don du héros : la mémoire parfaite** (piste A) | Il retient tout ce qu'il voit ou entend et peut « rejouer » un souvenir pour y chercher un détail. Il se souvient des faits mais ne les interprète pas (un faux document reste faux). Coût : il n'oublie rien, traumatismes et crimes compris, et ses souvenirs pèsent plus lourd quand la morale dérive. Idée en suspens : un talent appris (non magique) de déguisement, à rediscuter. |
+| 2026-12-20 | **Les dons dans le monde : option 3, « il se croit le seul »** | Au départ, le héros et son roi le croient unique. En Morvane, il découvre que 2 ou 3 personnes au plus dans tout le jeu ont aussi un don, gardées pour les moments importants. Les boss de province sont des humains sans don. Piste ouverte : un ennemi doué dont le don s'oppose au sien (faire douter les gens de leurs souvenirs). |
+| 2026-12-20 | **Caractère du héros : très intelligent et très fier** | Fier de son pays et de lui-même. Exemple de mission donné par Milhane : on lui ordonne de tuer un haut placé détestable (violeur, profiteur, ou simple haine) qui pourrait le mettre en danger. Nom, apparence et passé précis toujours non décidés. |
+| 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
 | 2026-12-20 | Personnage provisoire = capsule rouge | Remplacée plus tard par le vrai héros. Seul le nœud `Modele` tourne ; le corps physique ne tourne pas (la caméra ne tourne donc qu'avec la souris). |
 | 2026-12-20 | Résolution de base 1920×1080, fenêtre agrandie | Modifiable plus tard. |
 
-Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence du héros, noms des royaumes, don du héros.
+Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence du héros, noms des royaumes, dons des ennemis.
 
 ---
 
