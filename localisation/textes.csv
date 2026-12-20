@@ -8,3 +8,37 @@ AIDE_COURIR,Maj : courir
 AIDE_SAUTER,Espace : sauter
 AIDE_CAMERA,Souris : tourner la caméra
 AIDE_SOURIS,Échap : libérer la souris (clic pour la reprendre)
+AIDE_EXAMINER,E : examiner un indice
+AIDE_CARNET,Tab : ouvrir le carnet d'enquête
+INTERACTION_EXAMINER,[E] Examiner
+CARNET_TITRE,Carnet d'enquête
+CARNET_ONGLET_NOTES,Notes
+CARNET_ONGLET_MUR,Mur
+CARNET_AIDE,"Notes : sélectionne deux éléments puis « Relier ».   Mur : clique sur deux fiches pour les relier, glisse une fiche pour la déplacer.   Tab ou Échap : fermer."
+CARNET_RELIER,Relier les deux éléments sélectionnés
+CARNET_VIDE,Le carnet est vide.
+CARNET_DEDUCTION,Déduction : %s
+CARNET_DEJA_TROUVEE,Tu as déjà fait cette déduction.
+CARNET_NE_COLLE_PAS,Ça ne colle pas.
+CARNET_NOUVEL_ELEMENT,Ajouté au carnet : %s
+TYPE_SOUVENIR,Souvenir
+TYPE_DOCUMENT,Document
+TYPE_TEMOIGNAGE,Témoignage
+TYPE_RUMEUR,Rumeur
+TYPE_DEDUCTION,Déduction
+ENQ_TEST_SOUVENIR_TITRE,Le meurtre sur la place
+ENQ_TEST_SOUVENIR_TEXTE,"Je revois la scène, intacte. Le réfugié n'avait rien dans les mains, à part un papier froissé. Il n'a pas fait un geste vers le commandant. Le coup de pistolet est parti sans hésitation."
+ENQ_TEST_AFFICHE_TITRE,L'affiche de la garnison
+ENQ_TEST_AFFICHE_TEXTE,"« Hier, un agresseur a attaqué un officier de la garnison, qui s'est défendu. Tout trouble à l'ordre sera puni de la même manière. »"
+ENQ_TEST_AVIS_TITRE,Les avis de désertion
+ENQ_TEST_AVIS_TEXTE,Affichés à l'entrée du camp. Chaque avis porte une signature soignée : le « déserteur » reconnaît avoir quitté l'armée de son plein gré.
+ENQ_TEST_SOEUR_TITRE,La sœur du réfugié
+ENQ_TEST_SOEUR_TEXTE,"« Mon fils, un déserteur ? Il est parti un soir avec des soldats. Et on prétend qu'il a signé ce papier ? Il ne sait même pas écrire son nom. »"
+ENQ_TEST_RUMEUR_TITRE,Une rumeur de l'auberge
+ENQ_TEST_RUMEUR_TEXTE,"« Les gens du camp ? Des lâches, ils filent dès qu'ils peuvent. Bon débarras. »"
+ENQ_TEST_D1_TITRE,La version officielle est un mensonge
+ENQ_TEST_D1_TEXTE,Le réfugié n'a attaqué personne : il était désarmé. La garnison couvre un meurtre. Pourquoi tenait-on autant à le faire taire ?
+ENQ_TEST_D2_TITRE,Les avis de désertion sont faux
+ENQ_TEST_D2_TEXTE,Des hommes qui ne savent pas écrire n'ont pas pu signer ces avis. Quelqu'un les a rédigés à leur place.
+ENQ_TEST_D3_TITRE,L'armée cache ce que deviennent les disparus
+ENQ_TEST_D3_TEXTE,"Un meurtre maquillé, des désertions inventées : la garnison ment sur le sort des réfugiés. Il faut découvrir où ils partent vraiment."

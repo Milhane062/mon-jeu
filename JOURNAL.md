@@ -10,7 +10,7 @@ Le plus récent en haut de chaque section.
 - Étape 0 terminée et validée (2026-12-20).
 - **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
 - **Étape 2 (conception sur papier) validée** (2026-12-20) : don, règle des dons, caractère, ton, époque, première province et enquête v2 (`conception/province1_enquete.md`). Points ouverts pour plus tard : boss, fausse identité, forme du tutoriel, choix facultatif du greffier.
-- **Prochaine étape : 3 (système d'enquête minimal)**, en attente du choix de présentation (carnet ou mur d'indices).
+- **Étape 3 (système d'enquête minimal) codée** : carnet + mur d'indices (option C choisie par Milhane), en attente de test sur son PC.
 
 ---
 
@@ -34,6 +34,7 @@ Le plus récent en haut de chaque section.
 | 2026-12-20 | **Époque : poudre récente et rare** (type XVIe-XVIIe siècle) | Épée = arme principale ; quelques pistolets et mousquets à un coup, réservés aux officiers et à l'élite. Cohérent avec les décisions précédentes (épée, registres et faux documents, guerre de provinces, port marchand, forges). Le commandant abat le réfugié au pistolet : le seul coup de feu de la ville, l'arme du pouvoir. |
 | 2026-12-20 | Ajouts retenus pour l'accroche | (1) La scène du meurtre sert d'introduction / tutoriel à la mémoire parfaite (principe validé, forme à adapter). (2) Le réfugié tué est de Morvane : première fissure dans la fierté du héros. (3) Seulement la version officielle « légitime défense » ; **le but du héros est de tuer le commandant discrètement**, pas de convaincre l'opinion (ce qui le mettrait en danger). Gardé de côté, non exclu : le dilemme « frapper vite ou rester caché ». |
 | 2026-12-20 | **Retours de Milhane sur l'enquête (v2)** | Mission officielle = **renseignement** ; le désir de tuer le commandant naît du meurtre. Le héros analyse avant d'agir. Le réfugié accuse le commandant de **détourner les rations**. L'enrôlement forcé est une **information stratégique** à transmettre à Aldrenne (garnison plus faible qu'annoncé = point d'attaque). Personnages gardés : commandant, victime, sœur, jeune soldat, greffier, aubergiste, sergent, inspecteur. Retirés : guérisseuse, marchand de grain. Enquête qui fait réfléchir sans être trop dure : pas de fausse piste ajoutée en province 1. |
+| 2026-12-20 | **Écran d'enquête : option C (carnet + mur d'indices)** | Choix de Milhane, pour visualiser le rendu dès le test. Onglet « Notes » (liste, détail, bouton Relier) et onglet « Mur » (fiches épinglées, fils rouges, fiches déplaçables, liaison en cliquant sur deux fiches). Le jeu est en pause quand le carnet est ouvert. |
 | 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
 | 2026-12-20 | Personnage provisoire = capsule rouge | Remplacée plus tard par le vrai héros. Seul le nœud `Modele` tourne ; le corps physique ne tourne pas (la caméra ne tourne donc qu'avec la souris). |
@@ -44,6 +45,14 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ---
 
 ## Fait
+
+### 2026-12-20 : Étape 3 (système d'enquête minimal)
+- `systemes/enquete/enquete.gd` : gestionnaire chargé au démarrage (autoload `Enquete`) ; lit une enquête en JSON, retient les éléments connus, vérifie les liaisons. Une déduction peut être reliée à son tour (chaînes de raisonnement).
+- `donnees/enquetes/enquete_test.json` : enquête factice (5 éléments dont une rumeur qui ne mène à rien, 3 déductions dont une de second niveau). Textes dans le CSV.
+- `systemes/enquete/indice_ramassable.tscn` : objet à examiner avec E (invite « [E] Examiner »).
+- `systemes/enquete/carnet.tscn` + `carnet.gd` + `mur_indices.gd` : le carnet (Tab), avec ses deux onglets. Interface construite par le code pour l'instant (prototype).
+- Nouvelles touches : E (interagir), Tab (carnet).
+- Vérifié dans le cloud : ramassage, liaison refusée, déduction, déduction déjà trouvée, chaîne de déductions, pause, captures d'écran du carnet et du mur.
 
 ### 2026-12-20 : Réglage du saut (retour de Milhane)
 - Gravité ×1,3 en montée et ×1,9 en chute, force de saut 5,0 : saut d'environ 1 m, 0,77 s en l'air (avant : 1,27 m, environ 1 s). Réglable dans l'inspecteur du nœud Joueur.
@@ -75,7 +84,8 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 - [x] **Étape 0** : validée par Milhane le 2026-12-20 (Godot 4.8 installé, projet importé, écran de démarrage affiché avec F5).
 - [x] **Étape 1** : validée. Retours de Milhane : vitesse de marche bonne, souris et touches OK, comportement de la caméra contre les murs conforme à ce qu'il veut, graphismes OK ; saut trop long → corrigé.
 - [x] **Étape 2** : validée le 2026-12-20 (enquête v2 validée).
-- [ ] Étape 3 : système d'enquête minimal (carnet ou mur d'indices, liaison d'éléments, vérification des déductions).
+- [ ] **Étape 3** : codée ; Milhane doit la tester et donner son avis sur le rendu.
+- [ ] Plus tard (étape 3 bis ou habillage) : sauvegarder l'état de l'enquête, passer l'interface du carnet dans une scène éditable, l'habiller (papier, écriture).
 - [ ] Plus tard : proposer le pipeline images IA vers modèles 3D, en cohérence avec le style C.
 
 ---

@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" path="res://systemes/joueur/joueur.tscn" id="1_joueur"]
 [ext_resource type="Script" path="res://systemes/interface/aide_commandes.gd" id="2_aide"]
 [ext_resource type="Texture2D" path="res://scenes/test/damier.svg" id="3_damier"]
+[ext_resource type="Script" path="res://scenes/test/terrain_test.gd" id="4_terrain"]
+[ext_resource type="PackedScene" path="res://systemes/enquete/indice_ramassable.tscn" id="5_indice"]
+[ext_resource type="PackedScene" path="res://systemes/enquete/carnet.tscn" id="6_carnet"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Ciel_mat"]
 sky_top_color = Color(0.22, 0.27, 0.36, 1)
@@ -105,6 +108,7 @@ material = SubResource("Mat_bloc")
 size = Vector3(4, 0.4, 8)
 
 [node name="TerrainTest" type="Node3D"]
+script = ExtResource("4_terrain")
 
 [node name="Environnement" type="WorldEnvironment" parent="."]
 environment = SubResource("Environnement")
@@ -207,6 +211,30 @@ shape = SubResource("Shape_Pente")
 [node name="Maillage" type="MeshInstance3D" parent="Decor/Pente"]
 mesh = SubResource("Mesh_Pente")
 
+[node name="Indices" type="Node3D" parent="."]
+
+[node name="Indice1" parent="Indices" instance=ExtResource("5_indice")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+element_id = "souvenir_mains_vides"
+
+[node name="Indice2" parent="Indices" instance=ExtResource("5_indice")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -11)
+element_id = "affiche_legitime_defense"
+
+[node name="Indice3" parent="Indices" instance=ExtResource("5_indice")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -9)
+element_id = "avis_desertion"
+
+[node name="Indice4" parent="Indices" instance=ExtResource("5_indice")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+element_id = "temoignage_soeur"
+
+[node name="Indice5" parent="Indices" instance=ExtResource("5_indice")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -8)
+element_id = "rumeur_auberge"
+
+[node name="Carnet" parent="." instance=ExtResource("6_carnet")]
+
 [node name="Joueur" parent="." instance=ExtResource("1_joueur")]
 
 [node name="Interface" type="CanvasLayer" parent="."]
@@ -215,7 +243,7 @@ mesh = SubResource("Mesh_Pente")
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 520.0
-offset_bottom = 160.0
+offset_bottom = 220.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.85)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
 script = ExtResource("2_aide")

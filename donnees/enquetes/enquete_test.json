@@ -1,0 +1,16 @@
+{
+	"id": "enquete_test",
+	"description": "Enquête factice pour tester le carnet et le mur d'indices (étape 3). Inspirée du début de la province 1.",
+	"elements": [
+		{ "id": "souvenir_mains_vides", "type": "souvenir", "titre": "ENQ_TEST_SOUVENIR_TITRE", "texte": "ENQ_TEST_SOUVENIR_TEXTE" },
+		{ "id": "affiche_legitime_defense", "type": "document", "titre": "ENQ_TEST_AFFICHE_TITRE", "texte": "ENQ_TEST_AFFICHE_TEXTE" },
+		{ "id": "avis_desertion", "type": "document", "titre": "ENQ_TEST_AVIS_TITRE", "texte": "ENQ_TEST_AVIS_TEXTE" },
+		{ "id": "temoignage_soeur", "type": "temoignage", "titre": "ENQ_TEST_SOEUR_TITRE", "texte": "ENQ_TEST_SOEUR_TEXTE" },
+		{ "id": "rumeur_auberge", "type": "rumeur", "titre": "ENQ_TEST_RUMEUR_TITRE", "texte": "ENQ_TEST_RUMEUR_TEXTE" }
+	],
+	"deductions": [
+		{ "id": "version_officielle_ment", "a": "souvenir_mains_vides", "b": "affiche_legitime_defense", "titre": "ENQ_TEST_D1_TITRE", "texte": "ENQ_TEST_D1_TEXTE" },
+		{ "id": "avis_falsifies", "a": "avis_desertion", "b": "temoignage_soeur", "titre": "ENQ_TEST_D2_TITRE", "texte": "ENQ_TEST_D2_TEXTE" },
+		{ "id": "armee_cache_disparitions", "a": "version_officielle_ment", "b": "avis_falsifies", "titre": "ENQ_TEST_D3_TITRE", "texte": "ENQ_TEST_D3_TEXTE" }
+	]
+}

@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://systemes/enquete/indice_ramassable.gd" id="1_indice"]
+
+[sub_resource type="SphereShape3D" id="Zone"]
+radius = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_papier"]
+albedo_color = Color(0.93, 0.86, 0.66, 1)
+emission_enabled = true
+emission = Color(0.95, 0.75, 0.3, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="BoxMesh" id="Papier"]
+material = SubResource("Mat_papier")
+size = Vector3(0.35, 0.04, 0.45)
+
+[node name="IndiceRamassable" type="Area3D"]
+script = ExtResource("1_indice")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Zone")
+
+[node name="Visuel" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Papier" type="MeshInstance3D" parent="Visuel"]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, 0)
+mesh = SubResource("Papier")
+
+[node name="Invite" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+billboard = 1
+no_depth_test = true
+font_size = 48
+outline_size = 10

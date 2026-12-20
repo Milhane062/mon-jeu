@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://systemes/enquete/carnet.gd" id="1_carnet"]
+
+[node name="Carnet" type="CanvasLayer"]
+script = ExtResource("1_carnet")

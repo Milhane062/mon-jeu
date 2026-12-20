@@ -19,7 +19,7 @@ height = 1.8
 [sub_resource type="BoxMesh" id="BoxMesh_nez"]
 size = Vector3(0.2, 0.12, 0.25)
 
-[node name="Joueur" type="CharacterBody3D"]
+[node name="Joueur" type="CharacterBody3D" groups=["joueur"]]
 script = ExtResource("1_joueur")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
