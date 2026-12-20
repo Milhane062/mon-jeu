@@ -1,6 +1,8 @@
 # Province 1 : la ville-garnison — conception de l'enquête
 
-> **Statut : PROPOSITION, à valider par Milhane.** Rien n'est codé.
+> **Statut : PROPOSITION v2, à valider par Milhane.** Rien n'est codé.
+> Version 2 : intègre les retours de Milhane du 2026-12-20 (mission de renseignement,
+> enrôlement = information stratégique, guérisseuse et marchand retirés, difficulté modérée).
 > Tous les personnages sont désignés par leur **rôle** : les noms seront choisis plus tard.
 
 ---
@@ -10,108 +12,115 @@
 - **Époque :** poudre récente et rare (type XVIe-XVIIe siècle). L'épée reste l'arme principale ; quelques pistolets et mousquets à un coup, réservés aux officiers et à l'élite.
 - **Lieu :** une ville de garnison de Morvane, près du front. Pluie, boue, bois sombre, lanternes. Un camp de réfugiés à la lisière.
 - **Le héros** arrive sous sa **première fausse identité** (à définir).
-- **Son objectif d'espion :** tuer le commandant **discrètement**, sans se faire démasquer. Il ne cherche pas à convaincre la foule : se faire remarquer le mettrait en danger.
+- **Sa mission officielle : le renseignement.** Son roi veut savoir ce que vaut réellement cette garnison. Espion méthodique, il **observe et analyse avant d'agir** : il ne sait pas encore où il met les pieds.
+- **Son désir personnel, né du meurtre :** tuer le commandant. Ce désir n'est pas sa mission, et il peut la mettre en danger. **C'est la tension centrale de la province.**
 
 ## 2. Ce qui s'est vraiment passé (la vérité, cachée au joueur)
 
-1. Le commandant de la garnison, un officier parmi d'autres et sans don, **détourne les rations** destinées au camp de réfugiés et les revend.
-2. Surtout, quand des soldats meurent au front, il **ne déclare pas leur mort**. À la place, il **enrôle de force des réfugiés valides** sous le nom des morts et les envoie en première ligne. Sur le papier, les effectifs sont complets, et il **empoche la solde** de ces « soldats » qui ne la touchent jamais.
-3. Pour le camp, on raconte que les disparus ont **déserté** (de faux avis de désertion sont rédigés).
-4. Un réfugié dont le fils a disparu a compté les disparus. Il **accuse publiquement** le commandant du trafic de rations, qui **l'abat d'un coup de pistolet** en pleine rue. Le lendemain, une affiche annonce que l'officier « s'est défendu contre un agresseur ».
-5. Le héros, présent, a tout vu.
+1. Le commandant de la garnison, un officier parmi d'autres et sans don, **détourne les rations** destinées au camp de réfugiés et les revend à l'aubergiste.
+2. Quand des soldats meurent au front, il **ne déclare pas leur mort**. Il **enrôle de force des réfugiés valides** sous le nom des morts et les envoie en première ligne. Sur le papier, les effectifs sont complets, et il **empoche la solde**.
+3. Au camp, on raconte que les disparus ont **déserté** (de faux avis de désertion sont rédigés par le greffier).
+4. Conséquence stratégique : **la garnison est bien plus faible qu'elle ne le paraît**. Ses rangs sont remplis de réfugiés sans entraînement. C'est un point faible du front de Morvane.
+5. Un réfugié, affamé et dont le neveu a disparu, **accuse publiquement le commandant de détourner les rations**. Le commandant **l'abat d'un coup de pistolet** en pleine rue. Le lendemain, une affiche annonce que l'officier « s'est défendu contre un agresseur ».
+6. Le héros, arrivé depuis peu, a tout vu.
 
-## 3. Les personnages (une dizaine)
+## 3. Les personnages (8)
 
 | Rôle | Ce qu'il sait | Ce qu'il dit / fait |
 |------|---------------|----------------------|
-| **Le commandant** (cible) | Tout | Arrogant, ne se cache pas. Protégé par ses supérieurs, qui profitent eux aussi de la solde. |
-| **Le réfugié assassiné** (victime) | Le nombre de disparus, les rations volées | Mort dès l'ouverture. Tenait une **liste de noms** dans sa main. |
-| **Le greffier de la garnison** (complice sympathique) | Tient les registres, rédige les faux avis de désertion | Croit sincèrement sauver les réfugiés : « au camp ils meurent de faim, à l'armée au moins ils mangent ». A peur du commandant. |
-| **Le sergent recruteur** (homme de main) | Conduit les convois de nuit vers le front | Brutal, loyal au commandant. Ment sans hésiter. |
+| **Le commandant** (cible personnelle) | Tout | Arrogant, ne se cache pas. Protégé par ses supérieurs, qui profitent eux aussi du système. |
+| **Le réfugié assassiné** (victime) | Les rations volées ; son neveu a disparu | Mort dès l'ouverture. Tenait un papier dans sa main. |
+| **La sœur de la victime** | Le quotidien du camp : rations qui diminuent, jeunes hommes qui « désertent » ; que son fils (le neveu) **ne sait pas écrire** | Veut se venger. Alliée précieuse mais imprudente : elle peut compromettre la discrétion du héros. |
+| **Le greffier de la garnison** (complice sympathique) | Tient les registres, rédige les faux avis de désertion | Croit sincèrement aider : « au camp ils meurent de faim, à l'armée au moins ils mangent ». A peur du commandant. |
+| **Le sergent recruteur** (homme de main) | Conduit les convois de nuit vers le front | Brutal, loyal au commandant. |
 | **Le jeune soldat** (témoin clé) | A vu le meurtre et détourné les yeux. **C'est lui-même un réfugié enrôlé sous le nom d'un mort.** | Terrifié, nie tout. Parle avec l'accent du camp. |
-| **La sœur ou la veuve de la victime** | Que le fils a disparu ; veut se venger | Alliée possible, mais imprudente : elle peut faire échouer la discrétion du héros. Exagère certains faits. |
-| **La guérisseuse du camp** | Tient sa propre liste des disparus, compte les rations reçues | Méfiante envers tout étranger. Source des moments humains. |
-| **L'aubergiste** (informateur) | Toutes les rumeurs, vraies ou fausses | Vend ses informations à tout le monde, y compris contre le héros. |
-| **Le marchand de grain** (fausse piste) | Achète les rations volées | Profiteur, mais **ne touche pas aux réfugiés**. La rumeur l'accuse de les vendre. |
-| **L'inspecteur de l'armée** (visiteur) | Que les effectifs « sont complets » | Vient compter les soldats. Lui-même profite du système : lui confier les preuves n'arrangera rien. |
+| **L'aubergiste** (informateur) | Toutes les rumeurs de la ville. **Achète en secret les rations volées** (c'est pour ça que son auberge ne manque de rien en pleine disette). | Vend ses informations à tout le monde, y compris contre le héros. Peut être un allié… ou un danger. |
+| **L'inspecteur de l'armée** (visiteur) | Que les effectifs « sont complets » | Vient compter les soldats. Profite lui aussi du système : lui confier des preuves n'arrangera rien. |
 
-## 4. Les preuves
+## 4. Le déroulement de l'enquête (en 3 actes)
 
-| # | Preuve | Où / comment l'obtenir | Ce qu'elle montre |
-|---|--------|------------------------|-------------------|
-| P1 | **Souvenir du meurtre** (mémoire parfaite, tutoriel du don) | Rejouer la scène | Le réfugié avait les **mains vides**, sauf un papier ; le jeune soldat a détourné les yeux. |
-| P2 | **L'affiche officielle** | Sur la place | « Légitime défense ». |
-| P3 | **La liste du réfugié** | Récupérée sur le corps, ou auprès de sa famille | 14 noms de disparus. |
-| P4 | **Le registre de la garnison** | Bureau du greffier ; le héros le lit en deux secondes et le retient | Effectifs complets ; des noms de soldats **déjà morts** y figurent toujours. |
-| P5 | **Les lettres de décès** | Courrier aux familles, aumônier, ou bivouac de blessés | Ces soldats sont morts au front depuis des semaines. |
-| P6 | **Les avis de désertion** | Affichés au camp, ou dans le bureau du greffier | Signés de croix ou de noms… par des gens qui, d'après la guérisseuse, **ne savent pas écrire**. |
-| P7 | **L'écriture du greffier** | Comparer, de mémoire, avec un autre document de sa main | C'est lui qui a rédigé les faux avis. |
-| P8 | **Les bons de livraison de rations** | Entrepôt | Quantités envoyées au camp ≠ quantités reçues (comptes de la guérisseuse). |
-| P9 | **Le convoi de nuit** | Filature du sergent | Les « déserteurs » partent en uniforme, vers le **front**, pas vers les mines. |
-| P10 | **Le livre de comptes du commandant** | Coffre de ses quartiers | La solde empochée. Révèle aussi **ses habitudes** (où il est seul, quand). |
+**Le principe de jeu :** chaque information obtenue (objet, document, témoignage, souvenir) arrive dans le **carnet**. Quand le joueur **relie deux éléments qui se contredisent ou se complètent**, il fait une **déduction**, qui ouvre une nouvelle piste (un lieu, une question à poser, une personne à suivre). Le jeu ne relie jamais à sa place.
 
-## 5. Les contradictions à relier sur le mur d'indices
+### Acte 1 — L'arrivée et le meurtre (tutoriel)
+- Le héros entre en ville sous sa fausse identité et commence à observer (mission de renseignement).
+- Il assiste au meurtre. Plus tard, il **rejoue son souvenir** (tutoriel de la mémoire parfaite) et remarque : les mains vides du réfugié, le papier qu'il tenait, le jeune soldat qui détourne les yeux.
+- Le lendemain : l'affiche « légitime défense ».
+- **Déduction 1 :** souvenir (mains vides) + affiche → *la version officielle est un mensonge*. Le héros comprend que le commandant a quelque chose à cacher.
 
-- **C1 :** affiche « légitime défense » (P2) contre souvenir des mains vides (P1).
-- **C2 :** soldats vivants dans le registre (P4) contre lettres de décès (P5).
-- **C3 :** avis de désertion signés (P6) contre réfugiés illettrés (témoignage de la guérisseuse).
-- **C4 :** rations envoyées contre rations reçues (P8 + comptes de la guérisseuse).
-- **C5 :** liste des disparus (P3) contre noms inscrits sur le registre ou visage du jeune soldat (P4, P6).
+### Acte 2 — Tirer les fils
+- **La sœur** (au camp) : récupère le papier (une liste de jeunes hommes « déserteurs », dont son fils) ; parle des rations qui diminuent.
+- **L'aubergiste** : rumeurs ; son auberge est bien approvisionnée alors que le camp a faim.
+- **Le bureau du greffier** : le héros y lit le **registre** et les **avis de désertion** en deux secondes, et les retient.
+- **Déductions possibles :**
+  - avis de désertion signés + « mon fils ne sait pas écrire » (la sœur) → *les avis sont faux* ;
+  - écriture des avis + écriture du registre (mémoire) → *c'est le greffier qui les a rédigés* ;
+  - réserves de l'auberge + rations qui diminuent au camp → *l'aubergiste achète les rations volées* (levier de pression sur lui).
 
-## 6. Les fausses pistes et ambiguïtés
+### Acte 3 — La vérité et ce qu'on en fait
+- **Le jeune soldat** : son accent, ou un nom de la liste de la sœur → *c'est un réfugié en uniforme*. S'il est mis en confiance (ou sous pression), il raconte les convois.
+- **Le convoi de nuit** (filature du sergent) : les « déserteurs » partent **en uniforme vers le front**.
+- **Déduction finale :** registre (effectifs complets) + liste des disparus + jeune soldat + convoi → *les réfugiés remplacent les soldats morts ; la garnison est bien plus faible qu'elle ne le prétend.*
+- Bonus : en fouillant les quartiers du commandant (livre de comptes), le héros découvre la solde empochée **et ses habitudes** (où et quand il est seul).
 
-- **F1 — Le marchand de grain :** la rumeur (aubergiste) dit qu'il vend les réfugiés aux mines. Faux : il ne fait qu'acheter le grain volé.
-- **F2 — De vrais déserteurs :** un ou deux réfugiés ont réellement fui ; on peut en retrouver un vivant dans les bois. La version officielle paraît donc en partie vraie.
-- **F3 — La sœur de la victime** exagère : elle accuse aussi l'aubergiste, à tort.
-- **F4 — L'inspecteur** semble être une solution (« je lui donne les preuves »), mais il est complice du système.
+## 5. Les contradictions (ce que le joueur doit relier)
 
-## 7. Les conclusions possibles et leurs conséquences
+- **C1 :** affiche « légitime défense » ↔ souvenir des mains vides.
+- **C2 :** avis de désertion signés ↔ « mon fils ne sait pas écrire ».
+- **C3 :** auberge bien approvisionnée ↔ camp affamé.
+- **C4 :** effectifs complets dans le registre ↔ liste des disparus / jeune soldat réfugié.
 
-| Conclusion du joueur | Conséquence |
-|----------------------|-------------|
-| **Vraie :** enrôlement forcé sous le nom des morts, organisé par le commandant, exécuté par le sergent, écrit par le greffier | Le héros sait où et quand frapper ; il a prise sur le greffier ; il peut tenter de sauver ceux du prochain convoi. |
-| **Fausse : le marchand vend les réfugiés** | S'il agit contre le marchand, le commandant est alerté, la sécurité est renforcée, le prochain convoi part. |
-| **Fausse : ce sont de vrais déserteurs** | L'enquête s'arrête ; le héros tue (ou non) le commandant sans savoir ; d'autres disparaissent. |
-| **Preuves données à l'inspecteur** | Les preuves disparaissent, le héros attire l'attention sur lui. |
+## 6. Difficulté : une première enquête accessible
 
-## 8. Les choix moraux de la province
+- **Pas de fausse piste ajoutée dans cette province.** La seule « fausse version » est la version officielle (légitime défense, désertions), et le joueur doit la démonter. C'est suffisant pour une première enquête.
+- **Pas de piège :** une mauvaise liaison est simplement refusée (« ça ne colle pas ») et ne coûte rien.
+- **Plusieurs chemins :** chaque déduction importante peut s'obtenir par au moins deux sources, pour qu'on ne reste jamais bloqué.
+- **La difficulté montera dans les provinces suivantes** : faux documents, témoins qui se trompent, vraies fausses pistes.
 
-- **Le greffier** (complice sympathique) : l'épargner, le faire chanter pour obtenir de l'aide, ou l'éliminer comme témoin.
-- **Le jeune soldat** : le protéger (risqué pour la couverture) ou s'en servir.
-- **Le prochain convoi** : tenter de le sauver (risque d'être démasqué) ou le laisser partir pour rester caché.
-- **Le commandant :** le tuer discrètement (objectif de la mission), ou une autre issue (capturer, exposer…) — à discuter.
+## 7. Les choix (c'est le joueur qui décide)
 
-## 9. Points encore ouverts
+Le scénario pose la situation ; **le joueur choisit** ; les conséquences sont visibles plus tard. Proposition pour cette province : **2 grands choix**, et 1 petit facultatif.
+
+1. **Que transmettre au roi d'Aldrenne ?** (le grand choix stratégique)
+   - **Tout dire** : « la garnison est faible, attaquez ici ». C'est sa mission… mais l'attaque d'Aldrenne frappera d'abord **les réfugiés enrôlés en première ligne**, dont le jeune soldat.
+   - **Mentir ou se taire** : protéger ces gens, mais trahir sa mission et son pays (sa fierté en souffre ; risque si le roi l'apprend).
+   - **Une version partielle**, avec ses propres risques.
+2. **Le commandant** (le choix personnel)
+   - Le **tuer discrètement** (son désir) : satisfaisant, mais risqué pour sa couverture et sa mission.
+   - **Le laisser vivre** pour rester caché et poursuivre la mission.
+   - L'**utiliser** (chantage avec le livre de comptes) : il devient une source… détestable.
+3. *(Facultatif)* **Le greffier** : l'épargner, le faire chanter pour obtenir son aide, ou l'éliminer comme témoin.
+
+## 8. Points encore ouverts
 
 - Le **boss** de la province : le commandant lui-même (bon duelliste ?) ou le sergent recruteur.
-- La **première fausse identité** du héros dans cette ville.
-- La façon exacte dont la scène du meurtre sert d'**introduction / tutoriel** de la mémoire parfaite (idée validée dans son principe, à adapter).
-- Idée gardée de côté, non exclue : le dilemme « frapper vite ou rester caché ».
+- La **première fausse identité** du héros.
+- La forme exacte du **tutoriel** de la mémoire parfaite.
+- Garder ou non le petit choix facultatif sur le greffier.
 
-## 10. Graphe (vue d'ensemble)
+## 9. Graphe (vue d'ensemble)
 
 ```mermaid
 graph LR
-  MEURTRE[Meurtre du réfugié] --> P1[Souvenir : mains vides]
-  MEURTRE --> P2[Affiche : légitime défense]
-  P1 -. contredit .- P2
-  MEURTRE --> P3[Liste des disparus]
-  P3 --> GUER[Guérisseuse : sa propre liste]
-  GUER --> P6[Avis de désertion signés]
-  GUER -. illettrés .- P6
-  P6 --> P7[Écriture du greffier]
-  P7 --> GREF[Greffier]
-  GREF --> P4[Registre : effectifs complets]
-  P4 -. contredit .- P5[Lettres de décès]
-  P4 --> SOLDAT[Jeune soldat = réfugié enrôlé]
-  P3 --> SOLDAT
-  GUER --> P8[Rations envoyées ≠ reçues]
-  P8 --> MARCH[Marchand de grain]
-  MARCH -. fausse piste .-> VENTE[« Il vend les réfugiés »]
-  SERG[Sergent recruteur] --> P9[Convoi de nuit vers le front]
-  SOLDAT --> SERG
-  P9 --> P10[Livre de comptes du commandant]
-  P5 --> P10
-  P10 --> VERITE[Vérité : enrôlement forcé + solde des morts]
-  P10 --> ROUTINE[Habitudes du commandant : où frapper]
+  MEURTRE[Meurtre du réfugié] --> SOUV[Souvenir : mains vides, papier, soldat qui détourne les yeux]
+  MEURTRE --> AFF[Affiche : légitime défense]
+  SOUV -. C1 contredit .- AFF
+  SOUV --> SOEUR[Sœur de la victime]
+  SOEUR --> LISTE[Liste des « déserteurs »]
+  SOEUR --> ILLET[« Mon fils ne sait pas écrire »]
+  GREF[Bureau du greffier] --> AVIS[Avis de désertion signés]
+  GREF --> REG[Registre : effectifs complets]
+  ILLET -. C2 contredit .- AVIS
+  AVIS --> ECRIT[Même écriture que le registre → le greffier]
+  AUB[Aubergiste] --> STOCK[Auberge bien approvisionnée]
+  SOEUR --> FAIM[Camp affamé]
+  STOCK -. C3 contredit .- FAIM
+  SOUV --> SOLDAT[Jeune soldat = réfugié enrôlé]
+  LISTE --> SOLDAT
+  REG -. C4 contredit .- LISTE
+  SOLDAT --> SERG[Sergent recruteur]
+  SERG --> CONVOI[Convoi de nuit vers le front]
+  CONVOI --> VERITE[Vérité : garnison affaiblie, réfugiés en première ligne]
+  REG --> VERITE
+  VERITE --> CHOIX1{Que transmettre au roi ?}
+  COMPTES[Livre de comptes du commandant] --> CHOIX2{Que faire du commandant ?}
 ```

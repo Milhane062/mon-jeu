@@ -9,7 +9,7 @@ Le plus récent en haut de chaque section.
 
 - Étape 0 terminée et validée (2026-12-20).
 - **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
-- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère, ton et première province décidés. Vérité cachée, accroche et époque décidées. **Graphe de l'enquête proposé** dans `conception/province1_enquete.md`, en attente de validation par Milhane.
+- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère, ton et première province décidés. Vérité cachée, accroche et époque décidées. **Graphe de l'enquête v2** dans `conception/province1_enquete.md` (retours de Milhane intégrés), en attente de validation.
 - Ensuite : étape 2, conception sur papier avec Milhane (aucun code sans validation).
 
 ---
@@ -33,6 +33,7 @@ Le plus récent en haut de chaque section.
 | 2026-12-20 | **Le commandant : un officier parmi tant d'autres, sans don** | Pas très haut placé. Renforce l'idée d'un système : le faire tomber ne règle pas tout. |
 | 2026-12-20 | **Époque : poudre récente et rare** (type XVIe-XVIIe siècle) | Épée = arme principale ; quelques pistolets et mousquets à un coup, réservés aux officiers et à l'élite. Cohérent avec les décisions précédentes (épée, registres et faux documents, guerre de provinces, port marchand, forges). Le commandant abat le réfugié au pistolet : le seul coup de feu de la ville, l'arme du pouvoir. |
 | 2026-12-20 | Ajouts retenus pour l'accroche | (1) La scène du meurtre sert d'introduction / tutoriel à la mémoire parfaite (principe validé, forme à adapter). (2) Le réfugié tué est de Morvane : première fissure dans la fierté du héros. (3) Seulement la version officielle « légitime défense » ; **le but du héros est de tuer le commandant discrètement**, pas de convaincre l'opinion (ce qui le mettrait en danger). Gardé de côté, non exclu : le dilemme « frapper vite ou rester caché ». |
+| 2026-12-20 | **Retours de Milhane sur l'enquête (v2)** | Mission officielle = **renseignement** ; le désir de tuer le commandant naît du meurtre. Le héros analyse avant d'agir. Le réfugié accuse le commandant de **détourner les rations**. L'enrôlement forcé est une **information stratégique** à transmettre à Aldrenne (garnison plus faible qu'annoncé = point d'attaque). Personnages gardés : commandant, victime, sœur, jeune soldat, greffier, aubergiste, sergent, inspecteur. Retirés : guérisseuse, marchand de grain. Enquête qui fait réfléchir sans être trop dure : pas de fausse piste ajoutée en province 1. |
 | 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
 | 2026-12-20 | Personnage provisoire = capsule rouge | Remplacée plus tard par le vrai héros. Seul le nœud `Modele` tourne ; le corps physique ne tourne pas (la caméra ne tourne donc qu'avec la souris). |
