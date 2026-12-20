@@ -1,0 +1,221 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://systemes/joueur/joueur.tscn" id="1_joueur"]
+[ext_resource type="Script" path="res://systemes/interface/aide_commandes.gd" id="2_aide"]
+[ext_resource type="Texture2D" path="res://scenes/test/damier.svg" id="3_damier"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Ciel_mat"]
+sky_top_color = Color(0.22, 0.27, 0.36, 1)
+sky_horizon_color = Color(0.62, 0.56, 0.5, 1)
+ground_bottom_color = Color(0.12, 0.11, 0.1, 1)
+ground_horizon_color = Color(0.62, 0.56, 0.5, 1)
+
+[sub_resource type="Sky" id="Ciel"]
+sky_material = SubResource("Ciel_mat")
+
+[sub_resource type="Environment" id="Environnement"]
+background_mode = 2
+sky = SubResource("Ciel")
+ambient_light_source = 3
+tonemap_mode = 4
+ssao_enabled = true
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.55, 0.52, 0.5, 1)
+fog_density = 0.004
+
+[sub_resource type="StandardMaterial3D" id="Mat_sol"]
+albedo_texture = ExtResource("3_damier")
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="Mat_bloc"]
+albedo_color = Color(0.45, 0.47, 0.52, 1)
+roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_sol"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxMesh" id="Mesh_sol"]
+material = SubResource("Mat_sol")
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxShape3D" id="Shape_Cube1"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_Cube1"]
+material = SubResource("Mat_bloc")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_Cube2"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_Cube2"]
+material = SubResource("Mat_bloc")
+size = Vector3(2, 2, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_Marche1"]
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_Marche1"]
+material = SubResource("Mat_bloc")
+size = Vector3(2, 0.5, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_Marche2"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_Marche2"]
+material = SubResource("Mat_bloc")
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_Marche3"]
+size = Vector3(2, 1.5, 2)
+
+[sub_resource type="BoxMesh" id="Mesh_Marche3"]
+material = SubResource("Mat_bloc")
+size = Vector3(2, 1.5, 2)
+
+[sub_resource type="BoxShape3D" id="Shape_Mur"]
+size = Vector3(12, 4, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_Mur"]
+material = SubResource("Mat_bloc")
+size = Vector3(12, 4, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_Pilier1"]
+size = Vector3(1, 4, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_Pilier1"]
+material = SubResource("Mat_bloc")
+size = Vector3(1, 4, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_Pilier2"]
+size = Vector3(1, 4, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_Pilier2"]
+material = SubResource("Mat_bloc")
+size = Vector3(1, 4, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_Pente"]
+size = Vector3(4, 0.4, 8)
+
+[sub_resource type="BoxMesh" id="Mesh_Pente"]
+material = SubResource("Mat_bloc")
+size = Vector3(4, 0.4, 8)
+
+[node name="TerrainTest" type="Node3D"]
+
+[node name="Environnement" type="WorldEnvironment" parent="."]
+environment = SubResource("Environnement")
+
+[node name="Soleil" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.7071068, -0.5, -0.6123724, 0.6123724, 0, 10, 0)
+light_color = Color(1, 0.93, 0.82, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Sol" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Sol"]
+shape = SubResource("Shape_sol")
+
+[node name="Maillage" type="MeshInstance3D" parent="Sol"]
+mesh = SubResource("Mesh_sol")
+
+[node name="Decor" type="Node3D" parent="."]
+
+[node name="Cube1" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, 4, 0.5000, -6)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Cube1"]
+shape = SubResource("Shape_Cube1")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Cube1"]
+mesh = SubResource("Mesh_Cube1")
+
+[node name="Cube2" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, 6, 1.0000, -8)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Cube2"]
+shape = SubResource("Shape_Cube2")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Cube2"]
+mesh = SubResource("Mesh_Cube2")
+
+[node name="Marche1" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, -4, 0.2500, -5)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Marche1"]
+shape = SubResource("Shape_Marche1")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Marche1"]
+mesh = SubResource("Mesh_Marche1")
+
+[node name="Marche2" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, -4, 0.5000, -7)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Marche2"]
+shape = SubResource("Shape_Marche2")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Marche2"]
+mesh = SubResource("Mesh_Marche2")
+
+[node name="Marche3" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, -4, 0.7500, -9)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Marche3"]
+shape = SubResource("Shape_Marche3")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Marche3"]
+mesh = SubResource("Mesh_Marche3")
+
+[node name="Mur" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, 0, 2.0000, -14)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Mur"]
+shape = SubResource("Shape_Mur")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Mur"]
+mesh = SubResource("Mesh_Mur")
+
+[node name="Pilier1" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, -8, 2.0000, 2)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Pilier1"]
+shape = SubResource("Shape_Pilier1")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Pilier1"]
+mesh = SubResource("Mesh_Pilier1")
+
+[node name="Pilier2" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1.000000, 0.000000, 0, -0.000000, 1.000000, -8, 2.0000, 6)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Pilier2"]
+shape = SubResource("Shape_Pilier2")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Pilier2"]
+mesh = SubResource("Mesh_Pilier2")
+
+[node name="Pente" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.342020, 0, -0.342020, 0.939693, 9, 1.1681, 2)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Pente"]
+shape = SubResource("Shape_Pente")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Pente"]
+mesh = SubResource("Mesh_Pente")
+
+[node name="Joueur" parent="." instance=ExtResource("1_joueur")]
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="AideCommandes" type="Label" parent="Interface"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 520.0
+offset_bottom = 160.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+script = ExtResource("2_aide")

@@ -3,3 +3,8 @@ TITRE_PROVISOIRE,La Couronne Fendue (titre provisoire)
 DEMARRAGE_OK,Le projet démarre correctement.
 DEMARRAGE_VERSION,Version du moteur : %s
 DEMARRAGE_QUITTER,Appuie sur Échap pour quitter.
+AIDE_DEPLACER,ZQSD ou flèches : se déplacer
+AIDE_COURIR,Maj : courir
+AIDE_SAUTER,Espace : sauter
+AIDE_CAMERA,Souris : tourner la caméra
+AIDE_SOURIS,Échap : libérer la souris (clic pour la reprendre)

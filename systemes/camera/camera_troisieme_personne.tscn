@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://systemes/camera/camera_troisieme_personne.gd" id="1_cam"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bras"]
+radius = 0.25
+
+[node name="CameraTroisiemePersonne" type="Node3D"]
+script = ExtResource("1_cam")
+
+[node name="Tangage" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.2588190, 0, 0.2588190, 0.9659258, 0, 0, 0)
+
+[node name="BrasRessort" type="SpringArm3D" parent="Tangage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+shape = SubResource("SphereShape3D_bras")
+spring_length = 4.0
+margin = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="Tangage/BrasRessort"]
+current = true
+fov = 70.0
