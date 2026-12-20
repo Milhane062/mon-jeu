@@ -9,7 +9,7 @@ Le plus récent en haut de chaque section.
 
 - Étape 0 terminée et validée (2026-12-20).
 - **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
-- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère et ton décidés. Ton décidé. Reste : la première province, le graphe de la première enquête.
+- **Étape 2 (conception sur papier) en cours** : don du héros, règle des dons, caractère, ton et première province décidés. Reste : le graphe de la première enquête (en commençant par la vérité cachée).
 - Ensuite : étape 2, conception sur papier avec Milhane (aucun code sans validation).
 
 ---
@@ -26,6 +26,8 @@ Le plus récent en haut de chaque section.
 | 2026-12-20 | **Les dons dans le monde : option 3, « il se croit le seul »** | Au départ, le héros et son roi le croient unique. En Morvane, il découvre que 2 ou 3 personnes au plus dans tout le jeu ont aussi un don, gardées pour les moments importants. Les boss de province sont des humains sans don. Piste ouverte : un ennemi doué dont le don s'oppose au sien (faire douter les gens de leurs souvenirs). |
 | 2026-12-20 | **Caractère du héros : très intelligent et très fier** | Fier de son pays et de lui-même. Exemple de mission donné par Milhane : on lui ordonne de tuer un haut placé détestable (violeur, profiteur, ou simple haine) qui pourrait le mettre en danger. Nom, apparence et passé précis toujours non décidés. |
 | 2026-12-20 | **Ton : sombre avec des respirations** (option 2) | Ambiance lourde, mais des moments calmes et humains (auberge, marché, complicité, humour sec venant de la fierté du héros). Idée de Milhane : en espion, il fait semblant d'aimer les gens… ou finit par s'attacher à certains. Ce qui choque passe par ce qu'on comprend plus que par ce qu'on montre. |
+| 2026-12-20 | **Première province : la ville-garnison de la frontière** (option A) | Ville proche du front : soldats, réfugiés, profiteurs. Haut placé détestable : le commandant de la garnison, qui détourne les rations des soldats et des réfugiés. Secret : des réfugiés disparaissent (officiellement des « déserteurs »). Ambiance : pluie, boue, bois sombre, lanternes ; palette gris-bleu et brun. C'est aussi l'entrée du héros en Morvane et sa première fausse identité. Doit rester petite (une ville, une dizaine de PNJ, une enquête, un boss). |
+| 2026-12-20 | Provinces suivantes possibles : la ville minière (B) et le port marchand (C) | Gardées pour plus tard, comme arcs avec leurs propres décors. Ville minière : gouverneur des mines, prisonniers d'Aldrenne, effondrement maquillé ; brume, roche, forges ; ocre/noir/orange. Port : marchand qui vend des armes aux deux camps, navire coulé ; brume salée, quais ; vert-de-gris/bleu nuit. |
 | 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
 | 2026-12-20 | Personnage provisoire = capsule rouge | Remplacée plus tard par le vrai héros. Seul le nœud `Modele` tourne ; le corps physique ne tourne pas (la caméra ne tourne donc qu'avec la souris). |
