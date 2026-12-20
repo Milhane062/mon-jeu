@@ -8,7 +8,7 @@ Le plus récent en haut de chaque section.
 ## Où on en est
 
 - Étape 0 terminée et validée (2026-12-20).
-- **Étape 1 (fondations) codée**, en attente de test par Milhane sur son PC.
+- **Étape 1 (fondations) validée** par Milhane (2026-12-20), avec un saut raccourci.
 - Ensuite : étape 2, conception sur papier avec Milhane (aucun code sans validation).
 
 ---
@@ -30,6 +30,9 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ---
 
 ## Fait
+
+### 2026-12-20 : Réglage du saut (retour de Milhane)
+- Gravité ×1,3 en montée et ×1,9 en chute, force de saut 5,0 : saut d'environ 1 m, 0,77 s en l'air (avant : 1,27 m, environ 1 s). Réglable dans l'inspecteur du nœud Joueur.
 
 ### 2026-12-20 : Étape 1 (fondations)
 - `systemes/joueur/joueur.tscn` + `joueur.gd` : capsule qui marche, court, saute, se déplace par rapport à la caméra, et se tourne dans le sens de la marche.
@@ -56,7 +59,7 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ## Reste à faire
 
 - [x] **Étape 0** : validée par Milhane le 2026-12-20 (Godot 4.8 installé, projet importé, écran de démarrage affiché avec F5).
-- [ ] **Étape 1** : codée ; Milhane doit la tester (F5) et donner son ressenti (vitesse, caméra, sensibilité de la souris).
+- [x] **Étape 1** : validée. Retours de Milhane : vitesse de marche bonne, souris et touches OK, comportement de la caméra contre les murs conforme à ce qu'il veut, graphismes OK ; saut trop long → corrigé.
 - [ ] Étape 2 : conception sur papier avec Milhane (don du héros, ton, première province, graphe de la première enquête). Ne pas coder sans validation.
 - [ ] Plus tard : proposer le pipeline images IA vers modèles 3D, en cohérence avec le style C.
 

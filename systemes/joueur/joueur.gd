@@ -11,6 +11,10 @@ extends CharacterBody3D
 @export var vitesse_course: float = 8.0
 ## Vitesse verticale donnée au moment du saut.
 @export var force_saut: float = 5.0
+## Gravité plus forte pendant la montée du saut (1 = gravité normale).
+@export var multiplicateur_gravite_montee: float = 1.3
+## Gravité encore plus forte en retombant : saut plus court et plus réaliste.
+@export var multiplicateur_gravite_chute: float = 1.9
 ## Rapidité pour atteindre la vitesse voulue (plus grand = plus nerveux).
 @export var acceleration: float = 12.0
 ## Rapidité avec laquelle le modèle se tourne vers la direction de marche.
@@ -24,9 +28,11 @@ var _gravite: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
 func _physics_process(delta: float) -> void:
-	# 1. Gravité : on tombe quand on n'est pas au sol.
+	# 1. Gravité : on tombe quand on n'est pas au sol, plus vite en descente.
 	if not is_on_floor():
-		velocity.y -= _gravite * delta
+		var multiplicateur := multiplicateur_gravite_chute if velocity.y < 0.0 \
+				else multiplicateur_gravite_montee
+		velocity.y -= _gravite * multiplicateur * delta
 
 	# 2. Saut.
 	if Input.is_action_just_pressed("sauter") and is_on_floor():
