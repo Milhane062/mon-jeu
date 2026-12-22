@@ -124,3 +124,12 @@ graph LR
   VERITE --> CHOIX1{Que transmettre au roi ?}
   COMPTES[Livre de comptes du commandant] --> CHOIX2{Que faire du commandant ?}
 ```
+
+
+---
+
+## Décision du 2026-12-22 : la couverture du héros
+
+- Le héros se fait passer pour un **scribe** au service de l'administration militaire de la garnison. Il recopie les ordres, tient les registres et les comptes, rédige avis et laissez-passer, et travaille sous les ordres du greffier.
+- Personne ne sait qu'il sait se battre, à part ses éventuels alliés. Son but est de tuer le commandant **discrètement** : un combat devant témoins grillerait sa couverture.
+- Dans les provinces suivantes, il pourra changer de rôle.
