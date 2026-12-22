@@ -7,7 +7,7 @@ radius = 0.35
 height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="Mat_garde"]
-albedo_color = Color(0.5, 0.18, 0.16, 1)
+albedo_color = Color(0.72, 0.58, 0.22, 1)
 
 [sub_resource type="CapsuleMesh" id="Corps"]
 material = SubResource("Mat_garde")
@@ -39,6 +39,10 @@ mesh = SubResource("Corps")
 [node name="Visiere" type="MeshInstance3D" parent="Modele"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.3)
 mesh = SubResource("Visiere")
+
+[node name="ConeVision" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
 
 [node name="Jauge" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)

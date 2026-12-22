@@ -59,6 +59,7 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ### 2026-12-22 : Infiltration minimale
 - `systemes/infiltration/zone_interdite.tscn` : zone où le scribe n'a rien à faire (marquage rouge au sol, point de sortie).
 - `systemes/infiltration/garde.tscn` : garde qui fait sa ronde (pauses et regard qui balaie), vision en cône bloquée par les obstacles, portée réduite le soir et la nuit, détection plus lente si le héros est accroupi. Jauge de soupçon « ? » → « ! » au-dessus de sa tête ; pleine, il prend le héros : dialogue d'excuse puis retour à la sortie.
+- Correctifs après le test de Milhane (« le garde ne cherche pas », « la nuit son champ de vision ne baisse pas ») : le garde a maintenant trois états (ronde → **alerte** : il s'arrête, te fixe et s'avance → **recherche** : il va où il t'a vu et regarde autour de lui, puis reprend sa ronde) ; il ne reste plus bloqué contre un obstacle ; son **champ de vision est affiché au sol** (12 m le jour, 8 m le soir, 4 m la nuit) et rougit avec le soupçon ; garde en jaune pour ne pas le confondre avec le héros.
 - Dialogues : effet `"ajouter"` (augmente un compteur, ex. `mefiance_garnison`).
 - Interface : « Méfiance de la garnison : x / 4 » en haut à droite, puis « Couverture grillée ».
 - Scène de test : « quartiers du commandant » à droite du terrain (caisse, paravent, bureau), avec une lettre compromettante sur le bureau.

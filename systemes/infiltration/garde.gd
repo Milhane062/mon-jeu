@@ -9,8 +9,16 @@ extends CharacterBody3D
 ##   une excuse, la méfiance de la garnison monte), puis le garde le
 ##   reconduit à la sortie de la zone.
 ##
-## Vision : un cône devant lui, bloqué par les obstacles. Il voit moins loin
-## la nuit, et un héros accroupi se repère moins vite.
+## Comportement (trois états) :
+## - RONDE : il marche d'un point à l'autre.
+## - ALERTE : il t'a aperçu ; il s'arrête, se tourne vers toi et s'avance
+##   vers l'endroit où il t'a vu.
+## - RECHERCHE : il t'a perdu de vue ; il va jusqu'au dernier endroit où il
+##   t'a vu, regarde autour de lui quelques secondes, puis reprend sa ronde.
+##
+## Vision : un cône devant lui (affiché au sol pour l'instant, pour les
+## tests), bloqué par les obstacles. Il voit bien moins loin la nuit, et un
+## héros accroupi se repère moins vite.
 
 ## Points de ronde, en coordonnées du monde.
 @export var points_ronde: PackedVector3Array = []
@@ -24,24 +32,43 @@ extends CharacterBody3D
 ## Demi-angle du champ de vision, en degrés.
 @export var demi_angle_vision: float = 55.0
 ## Distance de vue selon le moment de la journée, en mètres.
-@export var portee_jour: float = 14.0
-@export var portee_soir: float = 10.0
-@export var portee_nuit: float = 6.0
+@export var portee_jour: float = 12.0
+@export var portee_soir: float = 8.0
+@export var portee_nuit: float = 4.0
+## Durée pendant laquelle il fouille du regard l'endroit où il t'a perdu.
+@export var duree_recherche: float = 8.0
 ## Temps pour que la jauge se remplisse quand le héros est tout près, en secondes.
 @export var temps_detection: float = 1.5
 ## Méfiance de la garnison à partir de laquelle la couverture est grillée.
 @export var mefiance_max: int = 4
 
-const VITESSE_BAISSE := 0.35
+const VITESSE_BAISSE := 0.2
 const HAUTEUR_YEUX := 1.6
+
+enum Etat { RONDE, ALERTE, RECHERCHE }
 
 @onready var _jauge: Label3D = $Jauge
 @onready var _modele: Node3D = $Modele
+@onready var _cone: MeshInstance3D = $Modele/ConeVision
 
 var soupcon := 0.0
+var etat := Etat.RONDE
 var _index_point := 0
 var _attente := 0.0
 var _a_pris := false
+var _derniere_position_vue := Vector3.ZERO
+var _chrono_recherche := 0.0
+var _temps_bloque := 0.0
+var _materiau_cone := StandardMaterial3D.new()
+
+
+func _ready() -> void:
+	_materiau_cone.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_materiau_cone.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_materiau_cone.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_cone.material_override = _materiau_cone
+	EtatJeu.moment_change.connect(func(_m): _construire_cone())
+	_construire_cone()
 
 
 func _physics_process(delta: float) -> void:
@@ -51,13 +78,25 @@ func _physics_process(delta: float) -> void:
 	if voit:
 		# Plus le héros est près, plus le soupçon monte vite.
 		var distance := global_position.distance_to(joueur.global_position)
-		var proximite := clampf(1.0 - distance / _portee(), 0.2, 1.0)
+		var proximite := clampf(1.0 - distance / _portee(), 0.25, 1.0)
 		var facteur: float = 0.6 if joueur.est_accroupi() else 1.0
 		soupcon += delta / temps_detection * proximite * facteur
+		_derniere_position_vue = joueur.global_position
+		etat = Etat.ALERTE
+		# Il s'arrête, te fixe, et s'avance lentement vers toi.
 		_regarder_vers(joueur.global_position, delta)
+		_marcher_vers(joueur.global_position, vitesse * 0.5, 1.5)
 	else:
 		soupcon -= delta * VITESSE_BAISSE
-		_faire_la_ronde(delta)
+		match etat:
+			Etat.ALERTE:
+				# Il t'a perdu de vue : il va voir où tu étais.
+				etat = Etat.RECHERCHE
+				_chrono_recherche = duree_recherche
+			Etat.RECHERCHE:
+				_rechercher(delta)
+			Etat.RONDE:
+				_faire_la_ronde(delta)
 	soupcon = clampf(soupcon, 0.0, 1.0)
 	_maj_jauge()
 
@@ -85,6 +124,40 @@ func _faire_la_ronde(delta: float) -> void:
 	velocity = vers.normalized() * vitesse
 	move_and_slide()
 	_regarder_vers(cible, delta)
+	# Bloqué par un obstacle ? Au bout d'un moment, il passe au point suivant.
+	if get_real_velocity().length() < vitesse * 0.2:
+		_temps_bloque += delta
+		if _temps_bloque > 1.5:
+			_index_point = (_index_point + 1) % points_ronde.size()
+			_temps_bloque = 0.0
+	else:
+		_temps_bloque = 0.0
+
+
+## Va jusqu'au dernier endroit où il t'a vu, puis regarde autour de lui.
+func _rechercher(delta: float) -> void:
+	_chrono_recherche -= delta
+	var en_route := _marcher_vers(_derniere_position_vue, vitesse * 1.2, 0.6)
+	if en_route and get_real_velocity().length() > 0.2:
+		_regarder_vers(_derniere_position_vue, delta)
+	else:
+		# Arrivé (ou bloqué par un obstacle) : il tourne sur lui-même en cherchant.
+		_modele.rotate_y(delta * 1.4)
+	if _chrono_recherche <= 0.0:
+		etat = Etat.RONDE
+		soupcon = minf(soupcon, 0.3)
+
+
+## Avance vers un point. Renvoie false une fois arrivé (à « marge » près).
+func _marcher_vers(point: Vector3, vitesse_voulue: float, marge: float) -> bool:
+	var vers := point - global_position
+	vers.y = 0.0
+	if vers.length() <= marge:
+		velocity = Vector3.ZERO
+		return false
+	velocity = vers.normalized() * vitesse_voulue
+	move_and_slide()
+	return true
 
 
 func _regarder_vers(point: Vector3, delta: float) -> void:
@@ -119,7 +192,27 @@ func _voit(joueur: Node3D) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(requete).is_empty()
 
 
+## Dessine le champ de vision au sol : un éventail dont la longueur suit
+## la portée du moment (jour, soir, nuit).
+func _construire_cone() -> void:
+	var portee := _portee()
+	var maillage := ImmediateMesh.new()
+	maillage.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	var segments := 16
+	var demi := deg_to_rad(demi_angle_vision)
+	for i in segments:
+		var a1 := -demi + 2.0 * demi * i / segments
+		var a2 := -demi + 2.0 * demi * (i + 1) / segments
+		maillage.surface_add_vertex(Vector3.ZERO)
+		maillage.surface_add_vertex(Vector3(sin(a1), 0, -cos(a1)) * portee)
+		maillage.surface_add_vertex(Vector3(sin(a2), 0, -cos(a2)) * portee)
+	maillage.surface_end()
+	_cone.mesh = maillage
+
+
 func _maj_jauge() -> void:
+	# Le cône passe du jaune pâle au rouge avec le soupçon.
+	_materiau_cone.albedo_color = Color(1, 0.95, 0.5, 0.3).lerp(Color(1, 0.15, 0.1, 0.45), soupcon)
 	_jauge.visible = soupcon > 0.01
 	_jauge.text = "!" if soupcon >= 1.0 else "?"
 	# Du blanc à l'orange puis au rouge, et le symbole grossit.
@@ -141,4 +234,5 @@ func _apres_dialogue(_id: String, joueur: Node3D) -> void:
 		EtatJeu.ecrire("couverture_grillee", true)
 	joueur.global_position = zone.sortie.global_position
 	soupcon = 0.0
+	etat = Etat.RONDE
 	_a_pris = false
