@@ -73,12 +73,12 @@ DLG_GREFFIER_FERME,"Je n'ai plus rien à vous dire. Sortez, ou j'appelle la gard
 DLG_GREFFIER_PARTIR,Bonne journée.
 AIDE_ACCROUPIR,C : s'accroupir / se relever
 DLG_SOEUR_AIDE,"Le greffier n'ose plus me regarder en face, depuis ce matin. C'est vous, n'est-ce pas ? Merci. Personne n'avait jamais osé."
-DLG_SOEUR_PISTE,"Écoutez. Les hommes du sergent boivent derrière le grand mur, le soir. Ils parlent trop quand ils ont bu. Vous pourrez peut-être y récolter des informations."
+DLG_SOEUR_PISTE,"Écoutez. Les hommes du sergent boivent derrière le grand mur, la nuit, après la relève. Ils parlent trop quand ils ont bu. Vous pourrez peut-être y récolter des informations."
 DLG_SOEUR_PISTE_FIN,Mais faites attention à vous. S'ils vous voient traîner là-bas…
-DLG_SOEUR_RAPPEL,"Derrière le grand mur, le soir. Soyez prudent."
+DLG_SOEUR_RAPPEL,"Derrière le grand mur, la nuit. Soyez prudent."
 SOUV_SOEUR_PISTE_TITRE,La sœur : « derrière le grand mur »
-SOUV_SOEUR_PISTE_TEXTE,"« Les hommes du sergent boivent derrière le grand mur, le soir. Ils parlent trop quand ils ont bu. »"
-SOUV_SOEUR_PISTE_CITATION,"On m'a dit que les hommes du sergent boivent derrière le grand mur, le soir."
+SOUV_SOEUR_PISTE_TEXTE,"« Les hommes du sergent boivent derrière le grand mur, la nuit, après la relève. Ils parlent trop quand ils ont bu. »"
+SOUV_SOEUR_PISTE_CITATION,"On m'a dit que les hommes du sergent boivent derrière le grand mur, la nuit, après la relève."
 ECOUTE_SOLDATS_1,Encore un convoi demain soir. Le sergent veut six hommes de plus.
 ECOUTE_SOLDATS_2,Six réfugiés ? Ils ne tiendront pas une semaine au front. Ils ne savent même pas charger un mousquet.
 ECOUTE_SOLDATS_3,"Tant que le registre est plein, le commandant s'en moque. Il touche leur solde, pas eux."

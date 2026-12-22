@@ -267,7 +267,7 @@ mesh = SubResource("Mesh_Barriere")
 [node name="ConversationSoldats" parent="." instance=ExtResource("8_conv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
 fichier = "res://donnees/dialogues/conversation_soldats_test.json"
-moments = PackedStringArray("soir")
+moments = PackedStringArray("nuit")
 
 [node name="Carnet" parent="." instance=ExtResource("6_carnet")]
 
