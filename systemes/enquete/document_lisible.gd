@@ -24,7 +24,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		LecteurDocument.ouvrir(fichier_document)
 
 
+func _process(_delta: float) -> void:
+	# Pas d'invite par-dessus un dialogue ou une lecture.
+	_invite.visible = _joueur_proche and not BoiteDialogue.est_actif() \
+			and not LecteurDocument.est_actif()
+
+
 func _changer_proximite(corps: Node3D, proche: bool) -> void:
 	if corps.is_in_group("joueur"):
 		_joueur_proche = proche
-		_invite.visible = proche

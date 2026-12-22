@@ -98,6 +98,9 @@ func _aller(id: String) -> void:
 	var noeud := _noeud()
 	if noeud.has("drapeau"):
 		EtatJeu.ecrire(noeud["drapeau"], true)
+	# « ajouter » : augmente des compteurs (ex. méfiance de la garnison).
+	for compteur in noeud.get("ajouter", {}):
+		EtatJeu.ecrire(compteur, int(EtatJeu.lire(compteur, 0)) + int(noeud["ajouter"][compteur]))
 	_afficher(tr(_donnees["nom"]), tr(noeud["texte"]), noeud.get("memorisable", ""))
 	_vider_boutons()
 

@@ -1,0 +1,13 @@
+{
+	"id": "lettre_commandant",
+	"titre": "DOC_LETTRE_TITRE",
+	"lignes": [
+		{ "texte": "DOC_LETTRE_L1" },
+		{ "texte": "DOC_LETTRE_L2" },
+		{ "texte": "DOC_LETTRE_L3" },
+		{ "texte": "DOC_LETTRE_L4", "id": "lettre_part_soldes" },
+		{ "texte": "DOC_LETTRE_L5" },
+		{ "texte": "DOC_LETTRE_L6" },
+		{ "texte": "DOC_LETTRE_L7" }
+	]
+}

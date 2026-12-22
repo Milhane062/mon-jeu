@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://systemes/infiltration/conversation_ecoutable.tscn" id="8_conv"]
 [ext_resource type="Script" path="res://systemes/monde/eclairage_moment.gd" id="9_eclairage"]
 [ext_resource type="PackedScene" path="res://systemes/enquete/document_lisible.tscn" id="10_doc"]
+[ext_resource type="PackedScene" path="res://systemes/infiltration/zone_interdite.tscn" id="11_zone"]
+[ext_resource type="PackedScene" path="res://systemes/infiltration/garde.tscn" id="12_garde"]
+[ext_resource type="Script" path="res://systemes/interface/indicateur_mefiance.gd" id="13_mefiance"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Ciel_mat"]
 sky_top_color = Color(0.22, 0.27, 0.36, 1)
@@ -47,6 +50,27 @@ size = Vector3(0.4, 1.2, 3)
 [sub_resource type="BoxMesh" id="Mesh_Barriere"]
 material = SubResource("Mat_bloc")
 size = Vector3(0.4, 1.2, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_Caisse"]
+size = Vector3(1.5, 1.2, 1.5)
+
+[sub_resource type="BoxMesh" id="Mesh_Caisse"]
+material = SubResource("Mat_bloc")
+size = Vector3(1.5, 1.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="Shape_Paravent"]
+size = Vector3(0.4, 2, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_Paravent"]
+material = SubResource("Mat_bloc")
+size = Vector3(0.4, 2, 3)
+
+[sub_resource type="BoxShape3D" id="Shape_Bureau"]
+size = Vector3(1.4, 1, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_Bureau"]
+material = SubResource("Mat_bloc")
+size = Vector3(1.4, 1, 0.8)
 
 [sub_resource type="BoxShape3D" id="Shape_sol"]
 size = Vector3(80, 1, 80)
@@ -269,6 +293,48 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
 fichier = "res://donnees/dialogues/conversation_soldats_test.json"
 moments = PackedStringArray("nuit")
 
+[node name="Quartiers" type="Node3D" parent="."]
+
+[node name="ZoneInterdite" parent="Quartiers" instance=ExtResource("11_zone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 14)
+
+[node name="Caisse" type="StaticBody3D" parent="Quartiers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0.6, 13)
+
+[node name="Collision" type="CollisionShape3D" parent="Quartiers/Caisse"]
+shape = SubResource("Shape_Caisse")
+
+[node name="Maillage" type="MeshInstance3D" parent="Quartiers/Caisse"]
+mesh = SubResource("Mesh_Caisse")
+
+[node name="Paravent" type="StaticBody3D" parent="Quartiers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 1, 16)
+
+[node name="Collision" type="CollisionShape3D" parent="Quartiers/Paravent"]
+shape = SubResource("Shape_Paravent")
+
+[node name="Maillage" type="MeshInstance3D" parent="Quartiers/Paravent"]
+mesh = SubResource("Mesh_Paravent")
+
+[node name="Bureau" type="StaticBody3D" parent="Quartiers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0.5, 12.5)
+
+[node name="Collision" type="CollisionShape3D" parent="Quartiers/Bureau"]
+shape = SubResource("Shape_Bureau")
+
+[node name="Maillage" type="MeshInstance3D" parent="Quartiers/Bureau"]
+mesh = SubResource("Mesh_Bureau")
+
+[node name="Lettre" parent="Quartiers" instance=ExtResource("10_doc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 1.0, 12.5)
+fichier_document = "res://donnees/documents/lettre_commandant_test.json"
+
+[node name="Garde" parent="Quartiers" node_paths=PackedStringArray("zone") instance=ExtResource("12_garde")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 10.5)
+points_ronde = PackedVector3Array(16.5, 0, 10.5, 23.5, 0, 10.5, 23.5, 0, 17.5, 16.5, 0, 17.5)
+zone = NodePath("../ZoneInterdite")
+dialogue_pris = "res://donnees/dialogues/garde_pris_test.json"
+
 [node name="Carnet" parent="." instance=ExtResource("6_carnet")]
 
 [node name="Joueur" parent="." instance=ExtResource("1_joueur")]
@@ -283,3 +349,18 @@ offset_bottom = 290.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.85)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
 script = ExtResource("2_aide")
+
+[node name="MefianceGarnison" type="Label" parent="Interface"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -520.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.95, 0.55, 0.4, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 2
+script = ExtResource("13_mefiance")

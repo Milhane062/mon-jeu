@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://systemes/infiltration/garde.gd" id="1_garde"]
+
+[sub_resource type="CapsuleShape3D" id="Forme"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_garde"]
+albedo_color = Color(0.5, 0.18, 0.16, 1)
+
+[sub_resource type="CapsuleMesh" id="Corps"]
+material = SubResource("Mat_garde")
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_casque"]
+albedo_color = Color(0.6, 0.6, 0.62, 1)
+metallic = 0.6
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="Visiere"]
+material = SubResource("Mat_casque")
+size = Vector3(0.4, 0.12, 0.3)
+
+[node name="Garde" type="CharacterBody3D"]
+script = ExtResource("1_garde")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Forme")
+
+[node name="Modele" type="Node3D" parent="."]
+
+[node name="Corps" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("Corps")
+
+[node name="Visiere" type="MeshInstance3D" parent="Modele"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.3)
+mesh = SubResource("Visiere")
+
+[node name="Jauge" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+visible = false
+billboard = 1
+no_depth_test = true
+text = "?"
+font_size = 60
+outline_size = 14

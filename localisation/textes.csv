@@ -109,3 +109,22 @@ DOC_REGISTRE_L8,Rations reçues : 900. Rations distribuées : 900.
 DOC_REGISTRE_L9,"Solde versée le premier du mois, signée par le commandant."
 DOC_REGISTRE_L10,Visite de l'inspecteur prévue avant la fin du mois.
 DLG_GREFFIER_AVEU1_REGISTRE,"…Le registre. Évidemment. Non, ils n'ont pas déserté : ils sont inscrits comme recrues. Les avis de désertion, c'est moi qui les écris, pour que les familles se taisent."
+PNJ_GARDE_NOM,Le garde
+DLG_GARDE_PRIS,"Hé ! Toi, le scribe. Qu'est-ce que tu fais là ? Personne n'entre chez le commandant."
+DLG_GARDE_EXCUSE_PLI,On m'a demandé de déposer un pli au commandant.
+DLG_GARDE_EXCUSE_GREFFIER,Le greffier m'envoie chercher un registre.
+DLG_GARDE_EXCUSE_PERDU,"Pardon, je me suis perdu."
+DLG_GARDE_REPONSE_PLI,"Un pli ? La prochaine fois, tu le donnes à la garde. Allez, dehors."
+DLG_GARDE_REPONSE_GREFFIER,"Le greffier, hein… Je lui demanderai. File."
+DLG_GARDE_REPONSE_PERDU,"Perdu ? Ça fait des semaines que tu travailles ici. Je t'ai à l'œil, scribe."
+DLG_GARDE_GRILLEE,"Encore toi. Cette fois, j'en parle au commandant. Fini de jouer, scribe."
+HUD_MEFIANCE_GARNISON,Méfiance de la garnison : %d / %d
+HUD_COUVERTURE_GRILLEE,Couverture grillée : la garnison se méfie du scribe.
+DOC_LETTRE_TITRE,Lettre au commandant
+DOC_LETTRE_L1,"Commandant,"
+DOC_LETTRE_L2,Les fournitures de grain arriveront au port avant la fin du mois.
+DOC_LETTRE_L3,L'inspecteur passera chez vous ; veillez à ce que vos registres soient en ordre.
+DOC_LETTRE_L4,Votre part sur les soldes des nouvelles recrues vous sera remise comme convenu.
+DOC_LETTRE_L5,Les chevaux demandés ne pourront être livrés qu'au printemps.
+DOC_LETTRE_L6,Brûlez cette lettre après lecture.
+DOC_LETTRE_L7,Votre ami dévoué.

@@ -43,6 +43,7 @@ Le plus récent en haut de chaque section.
 | 2026-12-22 | **Lecture des documents : option B** | Le document s'ouvre en grand (registre, lettre…), ligne par ligne. Le joueur survole une ligne et appuie sur F pour la mémoriser. Toutes les lignes sont mémorisables et présentées de la même façon : rien ne signale la ligne importante. Une ligne de document peut être citée dans un duel verbal. Documents courts (10-12 lignes max). |
 | 2026-12-22 | **Prévention : ordre des événements** | Remarque de Milhane : certains événements devront arriver avant d'autres (selon les rôles et les personnages), sans incohérence. À prévoir quand on construira la province 1 : conditions d'apparition (« ce dialogue, ce document, cette conversation n'existe qu'après tel drapeau »), en s'appuyant sur EtatJeu et les débuts conditionnels déjà en place. Pas urgent. |
 | 2026-12-22 | Lien du ZIP | Milhane veut le lien de téléchargement à chaque demande de test. |
+| 2026-12-22 | **Pris par un garde : option B, l'excuse du scribe** | Un dialogue s'ouvre, le joueur choisit une excuse ; la **méfiance de la garnison** monte (+1 excuse crédible, +2 excuse faible) et reste pour toute la partie. Au maximum (4), la couverture est grillée (conséquences à décider plus tard ; idée : les soupçons retombent sur le scribe à la mort du commandant). Option C (excuses fondées sur les souvenirs) gardée pour la province 1. L'infiltration sert à récolter des preuves, préparer des moments clés et, au final, abattre le commandant discrètement. |
 | 2026-12-22 | Voix des personnages : texte seul pour l'instant | Gratuit et modifiable à volonté. Piper (synthèse vocale libre, à vérifier licence par voix) à tester plus tard sur quelques scènes. |
 | 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
@@ -54,6 +55,13 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ---
 
 ## Fait
+
+### 2026-12-22 : Infiltration minimale
+- `systemes/infiltration/zone_interdite.tscn` : zone où le scribe n'a rien à faire (marquage rouge au sol, point de sortie).
+- `systemes/infiltration/garde.tscn` : garde qui fait sa ronde (pauses et regard qui balaie), vision en cône bloquée par les obstacles, portée réduite le soir et la nuit, détection plus lente si le héros est accroupi. Jauge de soupçon « ? » → « ! » au-dessus de sa tête ; pleine, il prend le héros : dialogue d'excuse puis retour à la sortie.
+- Dialogues : effet `"ajouter"` (augmente un compteur, ex. `mefiance_garnison`).
+- Interface : « Méfiance de la garnison : x / 4 » en haut à droite, puis « Couverture grillée ».
+- Scène de test : « quartiers du commandant » à droite du terrain (caisse, paravent, bureau), avec une lettre compromettante sur le bureau.
 
 ### 2026-12-22 : Lecture de documents
 - `systemes/enquete/lecteur_document.gd` (autoload `LecteurDocument`) : document affiché en grand façon parchemin, survol d'une ligne + F pour la mémoriser, E ou Échap pour le reposer.
