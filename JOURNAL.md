@@ -101,6 +101,7 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 - [x] **Étape 2** : validée le 2026-12-20 (enquête v2 validée).
 - [x] **Étape 3** : premier prototype testé (carnet + mur) ; mécanique remplacée par « mémoriser + duel verbal ».
 - [x] **Duel verbal** : testé par Milhane le 2026-12-22 : « vraiment pas mal, avec un vrai potentiel ». Piste d'amélioration plus tard : rendre le moment où le personnage craque plus marquant (effet visuel ou sonore).
+- [ ] **Écoute discrète** (en discussion, 2026-12-22). Idées de Milhane : (1) un allié prévient le héros qu'une conversation a lieu (exemple : la sœur, après qu'on l'a aidée) ; (2) une touche pour se cacher (se plaquer contre un mur, se baisser derrière une barrière). Proposition : la sœur donne le lieu et le moment, avec l'aubergiste en solution payante de secours ; sur place, un repère visuel (bulle « … ») et un murmure sonore. Couverture simple : s'accroupir + se plaquer près des abris marqués, sans animation pour l'instant ; « s'allonger » plus tard.
 - [ ] Ensuite (ordre validé) : écoute discrète et moments de la journée → infiltration minimale → combat minimal → province 1 (avec pistes, écho mémoriel du meurtre, embuscade du convoi, falsification pour la fin).
 - [ ] Plus tard (étape 3 bis ou habillage) : sauvegarder l'état de l'enquête, passer l'interface du carnet dans une scène éditable, l'habiller (papier, écriture).
 - [ ] Plus tard : proposer le pipeline images IA vers modèles 3D, en cohérence avec le style C.
