@@ -13,7 +13,7 @@ Le plus récent en haut de chaque section.
 - **Étape 3 testée par Milhane** : tout fonctionne. Retours : le carnet doit être plus esthétique (prévu) et **la mécanique de liaison est à revoir** (« c'est le jeu qui trouve les conclusions »). Les alternatives proposées (phrases à trous, questions ouvertes, mélange) ne l'enchantent pas : il trouve l'enquête « ennuyeuse, pas assez amusante ». Il consulte Gemini avec un prompt complet (`conception/prompt_gemini_enquete.md`) ; il renverra l'idée retenue pour avis. **Ne pas recoder la mécanique avant.**
 - 2026-12-22 : Milhane a envoyé sa discussion avec Gemini. Direction proposée : **une enquête vécue dans le monde 3D** plutôt que dans un menu. Des **pistes** (questions claires qui servent d'objectifs) découpées en **petites missions**. On **observe et mémorise** des détails, on **écoute** les conversations à couvert, on fait un **« duel verbal »** où l'on présente le bon souvenir pour faire craquer un PNJ, et on se poste **au bon endroit, au bon moment** (embuscade, filature). Filets anti-blocage : les rumeurs payantes de l'aubergiste et une concentration mémorielle limitée. Gardé pour plus tard : la falsification de documents (pour les choix de fin de province) et l'« écho mémoriel » (scène figée, pour le tutoriel du don). En attente de la validation de Milhane sur la direction et l'ordre des étapes.
 - 2026-12-22 : ce que Milhane aime le plus : **appuyer sur une touche pour enregistrer un souvenir**, aussi pendant une conversation (pour retenir une phrase). Il a demandé une explication simple du duel verbal.
-- 2026-12-22 : **direction validée par Milhane** (« oui on fait ça »). Voix : **texte seul pendant le développement** ; on testera plus tard une synthèse vocale libre (Piper) sur quelques scènes clés, une fois la province 1 finie. **Prototype du duel verbal codé**, en attente de son test.
+- 2026-12-22 : **direction validée par Milhane** (« oui on fait ça »). Voix : **texte seul pendant le développement** ; on testera plus tard une synthèse vocale libre (Piper) sur quelques scènes clés, une fois la province 1 finie. **Prototype du duel verbal validé** (« vraiment pas mal, un vrai potentiel »).
 
 ---
 
@@ -100,7 +100,7 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 - [x] **Étape 1** : validée. Retours de Milhane : vitesse de marche bonne, souris et touches OK, comportement de la caméra contre les murs conforme à ce qu'il veut, graphismes OK ; saut trop long → corrigé.
 - [x] **Étape 2** : validée le 2026-12-20 (enquête v2 validée).
 - [x] **Étape 3** : premier prototype testé (carnet + mur) ; mécanique remplacée par « mémoriser + duel verbal ».
-- [ ] **Duel verbal** : Milhane doit le tester et dire s'il le trouve amusant.
+- [x] **Duel verbal** : testé par Milhane le 2026-12-22 : « vraiment pas mal, avec un vrai potentiel ». Piste d'amélioration plus tard : rendre le moment où le personnage craque plus marquant (effet visuel ou sonore).
 - [ ] Ensuite (ordre validé) : écoute discrète et moments de la journée → infiltration minimale → combat minimal → province 1 (avec pistes, écho mémoriel du meurtre, embuscade du convoi, falsification pour la fin).
 - [ ] Plus tard (étape 3 bis ou habillage) : sauvegarder l'état de l'enquête, passer l'interface du carnet dans une scène éditable, l'habiller (papier, écriture).
 - [ ] Plus tard : proposer le pipeline images IA vers modèles 3D, en cohérence avec le style C.
