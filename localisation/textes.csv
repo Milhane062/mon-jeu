@@ -38,9 +38,6 @@ SOUV_AFFICHE_CITATION,L'affiche de la place dit que le commandant « s'est défe
 SOUV_AVIS_TITRE,L'avis de désertion
 SOUV_AVIS_TEXTE,"Affiché à l'entrée du camp. Une signature soignée, des lettres bien formées : le « déserteur » reconnaît avoir quitté l'armée de son plein gré."
 SOUV_AVIS_CITATION,"J'ai lu l'avis affiché au camp. Une belle signature, bien appliquée."
-SOUV_REGISTRE_TITRE,Le registre de la garnison
-SOUV_REGISTRE_TEXTE,"Ouvert sur une table. Les effectifs de chaque compagnie sont complets, pas un homme ne manque."
-SOUV_REGISTRE_CITATION,Votre registre est formel : il ne manque pas un seul homme dans la garnison.
 SOUV_SOEUR_SOLDATS_TITRE,La sœur : « parti avec des soldats »
 SOUV_SOEUR_SOLDATS_TEXTE,« Il est parti un soir avec des soldats. Il ne voulait pas y aller. »
 SOUV_SOEUR_SOLDATS_CITATION,"Partis seuls ? Sa mère l'a vu partir un soir, mot pour mot, « avec des soldats ». Il ne voulait pas y aller."
@@ -96,3 +93,19 @@ SOUV_SOLDATS_SOLDE_CITATION,"Vos soldats le savent tous : tant que le registre e
 PNJ_SOLDAT_1_NOM,Soldat ivre
 PNJ_SOLDAT_2_NOM,Soldat inquiet
 AIDE_MOMENT,"T (test) : passer au moment suivant (jour, soir, nuit)"
+INVITE_LIRE,[E] Lire
+DOC_AIDE,Survole une ligne et appuie sur F pour la mémoriser.   E ou Échap : reposer le document.
+DOC_LIGNE_TITRE,%s (ligne %d)
+DOC_CITATION,"Pourtant, c'est écrit noir sur blanc dans le %s : « %s »"
+DOC_REGISTRE_TITRE,Registre de la garnison
+DOC_REGISTRE_L1,Première compagnie : 52 hommes. Effectif complet.
+DOC_REGISTRE_L2,Deuxième compagnie : 50 hommes. Deux malades à l'infirmerie.
+DOC_REGISTRE_L3,Compagnie du sergent recruteur : 48 hommes. Effectif complet.
+DOC_REGISTRE_L4,"Nouvelles recrues ce mois-ci : 6, toutes venues du camp de réfugiés."
+DOC_REGISTRE_L5,Déserteurs ce mois-ci : aucun.
+DOC_REGISTRE_L6,"Chevaux : 31. Un abattu, jambe brisée."
+DOC_REGISTRE_L7,"Poudre : 12 barils reçus, 4 utilisés à l'exercice."
+DOC_REGISTRE_L8,Rations reçues : 900. Rations distribuées : 900.
+DOC_REGISTRE_L9,"Solde versée le premier du mois, signée par le commandant."
+DOC_REGISTRE_L10,Visite de l'inspecteur prévue avant la fin du mois.
+DLG_GREFFIER_AVEU1_REGISTRE,"…Le registre. Évidemment. Non, ils n'ont pas déserté : ils sont inscrits comme recrues. Les avis de désertion, c'est moi qui les écris, pour que les familles se taisent."

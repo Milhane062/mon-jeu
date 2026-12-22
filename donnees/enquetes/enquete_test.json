@@ -17,13 +17,6 @@
 			"citation": "SOUV_AVIS_CITATION"
 		},
 		{
-			"id": "registre_garnison",
-			"type": "document",
-			"titre": "SOUV_REGISTRE_TITRE",
-			"texte": "SOUV_REGISTRE_TEXTE",
-			"citation": "SOUV_REGISTRE_CITATION"
-		},
-		{
 			"id": "paroles_soeur_soldats",
 			"type": "paroles",
 			"titre": "SOUV_SOEUR_SOLDATS_TITRE",

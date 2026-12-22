@@ -32,7 +32,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Pas de carnet pendant un dialogue.
-	if BoiteDialogue.est_actif():
+	if BoiteDialogue.est_actif() or LecteurDocument.est_actif():
 		return
 	if event.is_action_pressed("carnet") or (_fenetre.visible and event.is_action_pressed("ui_cancel")):
 		_basculer()

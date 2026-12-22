@@ -28,7 +28,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _joueur_proche and event.is_action_pressed("interagir") and not BoiteDialogue.est_actif():
+	if _joueur_proche and event.is_action_pressed("interagir") and not BoiteDialogue.est_actif() \
+			and not LecteurDocument.est_actif():
 		get_viewport().set_input_as_handled()
 		_invite.visible = false
 		BoiteDialogue.dialogue_termine.connect(_sur_fin_dialogue, CONNECT_ONE_SHOT)

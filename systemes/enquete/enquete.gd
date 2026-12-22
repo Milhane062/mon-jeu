@@ -34,6 +34,13 @@ func charger(chemin: String) -> bool:
 	return true
 
 
+## Ajoute une définition de souvenir pendant le jeu (ex. une ligne de document
+## lue à l'écran). Ne remplace pas une définition existante.
+func definir_souvenir(id: String, definition_souvenir: Dictionary) -> void:
+	if not _definitions.has(id):
+		_definitions[id] = definition_souvenir
+
+
 ## Fixe un souvenir. Renvoie false s'il l'était déjà (ou s'il n'existe pas).
 func ajouter_souvenir(id: String) -> bool:
 	if not _definitions.has(id):

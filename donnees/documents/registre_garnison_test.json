@@ -1,0 +1,16 @@
+{
+	"id": "registre_garnison",
+	"titre": "DOC_REGISTRE_TITRE",
+	"lignes": [
+		{ "texte": "DOC_REGISTRE_L1" },
+		{ "texte": "DOC_REGISTRE_L2" },
+		{ "texte": "DOC_REGISTRE_L3" },
+		{ "texte": "DOC_REGISTRE_L4" },
+		{ "texte": "DOC_REGISTRE_L5", "id": "registre_aucun_deserteur" },
+		{ "texte": "DOC_REGISTRE_L6" },
+		{ "texte": "DOC_REGISTRE_L7" },
+		{ "texte": "DOC_REGISTRE_L8" },
+		{ "texte": "DOC_REGISTRE_L9" },
+		{ "texte": "DOC_REGISTRE_L10" }
+	]
+}

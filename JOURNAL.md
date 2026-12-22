@@ -40,6 +40,7 @@ Le plus récent en haut de chaque section.
 | 2026-12-20 | **Écran d'enquête : option C (carnet + mur d'indices)** | Choix de Milhane, pour visualiser le rendu dès le test. Onglet « Notes » (liste, détail, bouton Relier) et onglet « Mur » (fiches épinglées, fils rouges, fiches déplaçables, liaison en cliquant sur deux fiches). Le jeu est en pause quand le carnet est ouvert. |
 | 2026-12-22 | **Mécanique d'enquête : mémoriser (F) + duel verbal** | Le joueur fixe des souvenirs avec F : un détail du décor (rien n'est ramassé) ou une phrase pendant un dialogue. Dans un dialogue, sur un mensonge, l'option « Contredire » permet de citer un souvenir (le héros le dit à voix haute, mot pour mot). Bon souvenir : le personnage craque. Mauvais : sa méfiance monte ; au maximum (2), il se ferme pour de bon. Les déductions automatiques (liaison de deux fiches) sont supprimées ; le mur reste un simple tableau visuel. Le héros ne commente jamais la solution : c'est le joueur qui fait le lien. |
 | 2026-12-22 | **Couverture du héros (province 1) : scribe** de l'administration militaire | Colle à la mémoire parfaite (registres, avis, comptes, documents falsifiés), à l'écoute (un employé invisible devant qui on parle) et à la future falsification. Son talent à l'épée reste **secret** : personne ne doit savoir qu'il sait se battre (sauf ses éventuels alliés), puisque sa mission est de tuer le commandant discrètement. Plus tard, il pourra changer de rôle selon les provinces ; ce sera facile à justifier. |
+| 2026-12-22 | **Lecture des documents : option B** | Le document s'ouvre en grand (registre, lettre…), ligne par ligne. Le joueur survole une ligne et appuie sur F pour la mémoriser. Toutes les lignes sont mémorisables et présentées de la même façon : rien ne signale la ligne importante. Une ligne de document peut être citée dans un duel verbal. Documents courts (10-12 lignes max). |
 | 2026-12-22 | Voix des personnages : texte seul pour l'instant | Gratuit et modifiable à volonté. Piper (synthèse vocale libre, à vérifier licence par voix) à tester plus tard sur quelques scènes. |
 | 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
@@ -51,6 +52,12 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ---
 
 ## Fait
+
+### 2026-12-22 : Lecture de documents
+- `systemes/enquete/lecteur_document.gd` (autoload `LecteurDocument`) : document affiché en grand façon parchemin, survol d'une ligne + F pour la mémoriser, E ou Échap pour le reposer.
+- `systemes/enquete/document_lisible.tscn` : document posé dans le décor (E pour lire). Données dans `donnees/documents/*.json`.
+- Duel verbal : « Contredire » accepte maintenant **plusieurs bons souvenirs**, chacun avec sa propre réaction (`"bons": { souvenir: nœud }`). Le greffier craque aussi devant la ligne « Déserteurs ce mois-ci : aucun » du registre.
+- Scène de test : le registre de la garnison (10 lignes) est posé sur le gros cube.
 
 ### 2026-12-22 : Prototype « écoute discrète »
 - `systemes/infiltration/conversation_ecoutable.tscn` : deux personnages qui discutent en boucle. De loin, bulle « … » ; dans la zone (7 m) sans être vu, répliques au-dessus de celui qui parle, mémorisables avec F ; repéré (trop près, ou dans leur champ de vision sans obstacle), ils se taisent (« Dégage d'ici ») puis reprennent plus tard.

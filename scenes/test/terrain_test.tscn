@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://systemes/enquete/carnet.tscn" id="6_carnet"]
 [ext_resource type="PackedScene" path="res://systemes/infiltration/conversation_ecoutable.tscn" id="8_conv"]
 [ext_resource type="Script" path="res://systemes/monde/eclairage_moment.gd" id="9_eclairage"]
+[ext_resource type="PackedScene" path="res://systemes/enquete/document_lisible.tscn" id="10_doc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Ciel_mat"]
 sky_top_color = Color(0.22, 0.27, 0.36, 1)
@@ -236,9 +237,9 @@ souvenir_id = "affiche_legitime_defense"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4)
 souvenir_id = "avis_desertion"
 
-[node name="Detail3" parent="Details" instance=ExtResource("5_detail")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2, -8)
-souvenir_id = "registre_garnison"
+[node name="Registre" parent="Details" instance=ExtResource("10_doc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.0, -8)
+fichier_document = "res://donnees/documents/registre_garnison_test.json"
 
 [node name="PNJ" type="Node3D" parent="."]
 

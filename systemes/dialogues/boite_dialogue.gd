@@ -158,8 +158,11 @@ func _citer(id: String) -> void:
 
 func _resoudre(id: String) -> void:
 	var contredire: Dictionary = _noeud()["contredire"]
-	if id == contredire["bon"]:
-		_aller(contredire["reussite"])
+	# « bons » : plusieurs souvenirs peuvent faire craquer le personnage,
+	# chacun menant à sa propre réaction.
+	var bons: Dictionary = contredire.get("bons", {})
+	if bons.has(id):
+		_aller(bons[id])
 		return
 	# Mauvais souvenir : la méfiance monte.
 	var niveau := _niveau_mefiance() + 1

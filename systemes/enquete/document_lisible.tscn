@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://systemes/enquete/document_lisible.gd" id="1_detail"]
+
+[sub_resource type="SphereShape3D" id="Zone"]
+radius = 2.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_papier"]
+albedo_color = Color(0.93, 0.88, 0.72, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Panneau"]
+material = SubResource("Mat_papier")
+size = Vector3(0.6, 0.08, 0.8)
+
+[node name="DocumentLisible" type="Area3D"]
+script = ExtResource("1_detail")
+
+[node name="Zone" type="CollisionShape3D" parent="."]
+shape = SubResource("Zone")
+
+[node name="Visuel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("Panneau")
+
+[node name="Invite" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+billboard = 1
+no_depth_test = true
+font_size = 48
+outline_size = 10
