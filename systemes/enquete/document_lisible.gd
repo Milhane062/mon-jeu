@@ -21,7 +21,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _joueur_proche and event.is_action_pressed("interagir") \
 			and not LecteurDocument.est_actif() and not BoiteDialogue.est_actif():
 		get_viewport().set_input_as_handled()
-		LecteurDocument.ouvrir(fichier_document)
+		# Dans une zone interdite, le temps ne s'arrête pas pendant la lecture.
+		LecteurDocument.ouvrir(fichier_document, not _dans_zone_interdite())
+
+
+func _dans_zone_interdite() -> bool:
+	for zone in get_overlapping_areas():
+		if zone.has_method("est_zone_interdite"):
+			return true
+	return false
 
 
 func _process(_delta: float) -> void:

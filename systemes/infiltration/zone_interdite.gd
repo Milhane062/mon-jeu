@@ -14,3 +14,8 @@ var joueur_dedans := false
 func _ready() -> void:
 	body_entered.connect(func(corps): if corps.is_in_group("joueur"): joueur_dedans = true)
 	body_exited.connect(func(corps): if corps.is_in_group("joueur"): joueur_dedans = false)
+
+
+## Permet aux autres objets de reconnaître une zone interdite.
+func est_zone_interdite() -> bool:
+	return true

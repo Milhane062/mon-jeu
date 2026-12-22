@@ -16,6 +16,12 @@ extends CharacterBody3D
 ## - RECHERCHE : il t'a perdu de vue ; il va jusqu'au dernier endroit où il
 ##   t'a vu, regarde autour de lui quelques secondes, puis reprend sa ronde.
 ##
+## Ouïe : dans la zone, il **entend** le héros qui bouge près de lui, même
+## dans son dos (de loin s'il court, de plus près s'il marche, presque pas
+## s'il est accroupi ; rien s'il est immobile). Il se retourne alors.
+## Imprévisible : pauses de durée variable, regards dans des directions au
+## hasard, et il se retourne parfois en pleine ronde pour regarder derrière lui.
+##
 ## Vision : un cône devant lui (affiché au sol pour l'instant, pour les
 ## tests), bloqué par les obstacles. Il voit bien moins loin la nuit, et un
 ## héros accroupi se repère moins vite.
@@ -35,10 +41,14 @@ extends CharacterBody3D
 @export var portee_jour: float = 12.0
 @export var portee_soir: float = 8.0
 @export var portee_nuit: float = 4.0
+## Distance à laquelle il entend le héros, selon son allure, en mètres.
+@export var ouie_course: float = 8.0
+@export var ouie_marche: float = 4.0
+@export var ouie_accroupi: float = 1.3
 ## Durée pendant laquelle il fouille du regard l'endroit où il t'a perdu.
 @export var duree_recherche: float = 8.0
 ## Temps pour que la jauge se remplisse quand le héros est tout près, en secondes.
-@export var temps_detection: float = 1.5
+@export var temps_detection: float = 1.0
 ## Méfiance de la garnison à partir de laquelle la couverture est grillée.
 @export var mefiance_max: int = 4
 
@@ -59,6 +69,9 @@ var _a_pris := false
 var _derniere_position_vue := Vector3.ZERO
 var _chrono_recherche := 0.0
 var _temps_bloque := 0.0
+var _angle_regard := 0.0
+var _prochain_regard_arriere := 5.0
+var _regard_arriere := 0.0
 var _materiau_cone := StandardMaterial3D.new()
 
 
@@ -73,12 +86,22 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var joueur := get_tree().get_first_node_in_group("joueur") as Node3D
-	var voit: bool = joueur != null and zone != null and zone.joueur_dedans and _voit(joueur)
+	var dans_zone: bool = joueur != null and zone != null and zone.joueur_dedans
+	var voit: bool = dans_zone and _voit(joueur)
+	var entend: bool = dans_zone and not voit and _entend(joueur)
 
-	if voit:
+	if entend:
+		# Un bruit dans son dos : il se retourne vivement et vient voir.
+		soupcon += delta * 0.5
+		_derniere_position_vue = joueur.global_position
+		etat = Etat.ALERTE
+		_regarder_vers(joueur.global_position, delta * 2.5)
+	elif voit:
 		# Plus le héros est près, plus le soupçon monte vite.
 		var distance := global_position.distance_to(joueur.global_position)
-		var proximite := clampf(1.0 - distance / _portee(), 0.25, 1.0)
+		var proximite := clampf(1.0 - distance / _portee(), 0.35, 1.0)
+		if distance < 3.0:
+			proximite = 1.5
 		var facteur: float = 0.6 if joueur.est_accroupi() else 1.0
 		soupcon += delta / temps_detection * proximite * facteur
 		_derniere_position_vue = joueur.global_position
@@ -110,15 +133,30 @@ func _faire_la_ronde(delta: float) -> void:
 	if _attente > 0.0:
 		_attente -= delta
 		velocity = Vector3.ZERO
-		# Pendant la pause, il balaie lentement du regard.
-		_modele.rotate_y(sin(_attente * 1.5) * delta * 0.8)
+		# Pendant la pause, il regarde dans des directions au hasard.
+		if randf() < delta * 0.7:
+			_angle_regard = randf_range(-PI, PI)
+		_modele.rotation.y = lerp_angle(_modele.rotation.y, _angle_regard, clampf(2.5 * delta, 0.0, 1.0))
+		return
+	# De temps en temps, il s'arrête et se retourne pour regarder derrière lui.
+	if _regard_arriere > 0.0:
+		_regard_arriere -= delta
+		velocity = Vector3.ZERO
+		_modele.rotation.y = lerp_angle(_modele.rotation.y, _angle_regard, clampf(4.0 * delta, 0.0, 1.0))
+		return
+	_prochain_regard_arriere -= delta
+	if _prochain_regard_arriere <= 0.0:
+		_prochain_regard_arriere = randf_range(4.0, 9.0)
+		_regard_arriere = randf_range(1.2, 2.2)
+		_angle_regard = _modele.rotation.y + PI
 		return
 	var cible := points_ronde[_index_point]
 	var vers := cible - global_position
 	vers.y = 0.0
 	if vers.length() < 0.2:
 		_index_point = (_index_point + 1) % points_ronde.size()
-		_attente = pause_aux_points
+		_attente = pause_aux_points * randf_range(0.5, 1.6)
+		_angle_regard = randf_range(-PI, PI)
 		velocity = Vector3.ZERO
 		return
 	velocity = vers.normalized() * vitesse
@@ -176,6 +214,19 @@ func _portee() -> float:
 	return portee_jour
 
 
+## L'entend-il bouger (même dans son dos) ?
+func _entend(joueur: Node3D) -> bool:
+	var vitesse_joueur := Vector3(joueur.velocity.x, 0, joueur.velocity.z).length()
+	if vitesse_joueur < 0.5:
+		return false
+	var rayon := ouie_marche
+	if joueur.est_accroupi():
+		rayon = ouie_accroupi
+	elif vitesse_joueur > 6.0:
+		rayon = ouie_course
+	return global_position.distance_to(joueur.global_position) <= rayon
+
+
 ## Le héros est-il dans son champ de vision, à portée, sans obstacle ?
 func _voit(joueur: Node3D) -> bool:
 	var yeux := global_position + Vector3.UP * HAUTEUR_YEUX
@@ -225,6 +276,9 @@ func _maj_jauge() -> void:
 func _prendre(joueur: Node3D) -> void:
 	_a_pris = true
 	velocity = Vector3.ZERO
+	# Pris en pleine lecture : il lui arrache presque le document des mains.
+	if LecteurDocument.est_actif():
+		LecteurDocument.fermer()
 	BoiteDialogue.dialogue_termine.connect(_apres_dialogue.bind(joueur), CONNECT_ONE_SHOT)
 	BoiteDialogue.ouvrir(dialogue_pris)
 

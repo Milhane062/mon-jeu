@@ -40,7 +40,9 @@ func est_actif() -> bool:
 
 
 ## Ouvre le document décrit par ce fichier JSON.
-func ouvrir(chemin: String) -> void:
+## Avec mettre_en_pause = false (lecture dans une zone interdite), le monde
+## continue de tourner pendant qu'on lit : un garde peut arriver.
+func ouvrir(chemin: String, mettre_en_pause := true) -> void:
 	var donnees = JSON.parse_string(FileAccess.get_file_as_string(chemin))
 	if typeof(donnees) != TYPE_DICTIONARY:
 		push_error("Document illisible : %s" % chemin)
@@ -50,11 +52,13 @@ func ouvrir(chemin: String) -> void:
 	_titre.text = tr(_donnees["titre"])
 	_remplir()
 	_fond.visible = true
-	get_tree().paused = true
+	# Fond moins sombre quand le monde continue : on voit venir le garde.
+	_fond.color = Color(0, 0, 0, 0.6 if mettre_en_pause else 0.15)
+	get_tree().paused = mettre_en_pause
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
-func _fermer() -> void:
+func fermer() -> void:
 	_actif = false
 	_fond.visible = false
 	_ligne_survolee = -1
@@ -67,7 +71,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _actif:
 		return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("interagir"):
-		_fermer()
+		fermer()
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("memoriser"):
 		if _ligne_survolee >= 0:

@@ -75,11 +75,15 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravite * multiplicateur * delta
 
 	# 2. Saut.
-	if Input.is_action_just_pressed("sauter") and is_on_floor() and not _accroupi:
+	if Input.is_action_just_pressed("sauter") and is_on_floor() and not _accroupi \
+			and not LecteurDocument.est_actif():
 		velocity.y = force_saut
 
 	# 3. Direction voulue, d'après les touches et l'orientation de la caméra.
 	var entree := Input.get_vector("gauche", "droite", "avancer", "reculer")
+	# En pleine lecture d'un document, on ne bouge pas.
+	if LecteurDocument.est_actif():
+		entree = Vector2.ZERO
 	var base: Basis = _camera.orientation_horizontale()
 	var direction := (base.x * entree.x + base.z * entree.y)
 	direction.y = 0.0
