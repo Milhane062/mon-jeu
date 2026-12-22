@@ -128,3 +128,11 @@ DOC_LETTRE_L4,Votre part sur les soldes des nouvelles recrues vous sera remise c
 DOC_LETTRE_L5,Les chevaux demandés ne pourront être livrés qu'au printemps.
 DOC_LETTRE_L6,Brûlez cette lettre après lecture.
 DOC_LETTRE_L7,Votre ami dévoué.
+DLG_GARDE_REPRIS,"Encore toi ? Je t'ai dit de partir ! Qu'est-ce que tu fabriques ici, cette fois ?"
+DLG_GARDE_REPONSE_PLI_2,"Encore un pli ? Tu en portes beaucoup, des plis… Donne-le-moi, et ne reviens plus."
+DLG_GARDE_REPONSE_GREFFIER_2,"Le greffier n'envoie personne ici deux fois. Je vais vérifier, crois-moi."
+DLG_GARDE_REPONSE_PERDU_2,"Perdu, deux fois au même endroit ? Tu me prends pour un idiot ?"
+DLG_GARDE_REPRIS2,"Toi. Encore. C'est la dernière fois que je te le dis : la prochaine, tu finis aux fers."
+DLG_GARDE_REPONSE_PLI_3,"Assez avec tes plis. Dehors, et que je ne te revoie plus."
+DLG_GARDE_REPONSE_GREFFIER_3,J'ai demandé au greffier. Il ne t'a jamais envoyé. Dehors.
+DLG_GARDE_REPONSE_PERDU_3,"Perdu… Tu te perds toujours du côté du bureau du commandant. Étrange, non ?"

@@ -2,19 +2,143 @@
 	"id": "garde_pris_test",
 	"nom": "PNJ_GARDE_NOM",
 	"debut": "pris",
-	"debuts_conditionnels": [ { "si": "couverture_grillee", "noeud": "grillee" } ],
+	"debuts_conditionnels": [
+		{
+			"si": "couverture_grillee",
+			"noeud": "grillee"
+		},
+		{
+			"si": "garde_pris_deux_fois",
+			"noeud": "repris2"
+		},
+		{
+			"si": "garde_pris_une_fois",
+			"noeud": "repris"
+		}
+	],
 	"ferme": "grillee",
 	"mefiance_max": 1,
 	"reactions_echec": [],
 	"noeuds": {
-		"pris": { "texte": "DLG_GARDE_PRIS", "choix": [
-			{ "texte": "DLG_GARDE_EXCUSE_PLI", "vers": "excuse_pli" },
-			{ "texte": "DLG_GARDE_EXCUSE_GREFFIER", "vers": "excuse_greffier" },
-			{ "texte": "DLG_GARDE_EXCUSE_PERDU", "vers": "excuse_perdu" }
-		] },
-		"excuse_pli": { "texte": "DLG_GARDE_REPONSE_PLI", "ajouter": { "mefiance_garnison": 1 }, "fin": true },
-		"excuse_greffier": { "texte": "DLG_GARDE_REPONSE_GREFFIER", "ajouter": { "mefiance_garnison": 1 }, "fin": true },
-		"excuse_perdu": { "texte": "DLG_GARDE_REPONSE_PERDU", "ajouter": { "mefiance_garnison": 2 }, "fin": true },
-		"grillee": { "texte": "DLG_GARDE_GRILLEE", "fin": true }
+		"pris": {
+			"texte": "DLG_GARDE_PRIS",
+			"choix": [
+				{
+					"texte": "DLG_GARDE_EXCUSE_PLI",
+					"vers": "excuse_pli"
+				},
+				{
+					"texte": "DLG_GARDE_EXCUSE_GREFFIER",
+					"vers": "excuse_greffier"
+				},
+				{
+					"texte": "DLG_GARDE_EXCUSE_PERDU",
+					"vers": "excuse_perdu"
+				}
+			],
+			"drapeau": "garde_pris_une_fois"
+		},
+		"excuse_pli": {
+			"texte": "DLG_GARDE_REPONSE_PLI",
+			"ajouter": {
+				"mefiance_garnison": 1
+			},
+			"fin": true
+		},
+		"excuse_greffier": {
+			"texte": "DLG_GARDE_REPONSE_GREFFIER",
+			"ajouter": {
+				"mefiance_garnison": 1
+			},
+			"fin": true
+		},
+		"excuse_perdu": {
+			"texte": "DLG_GARDE_REPONSE_PERDU",
+			"ajouter": {
+				"mefiance_garnison": 2
+			},
+			"fin": true
+		},
+		"repris": {
+			"texte": "DLG_GARDE_REPRIS",
+			"choix": [
+				{
+					"texte": "DLG_GARDE_EXCUSE_PLI",
+					"vers": "excuse_pli_2"
+				},
+				{
+					"texte": "DLG_GARDE_EXCUSE_GREFFIER",
+					"vers": "excuse_greffier_2"
+				},
+				{
+					"texte": "DLG_GARDE_EXCUSE_PERDU",
+					"vers": "excuse_perdu_2"
+				}
+			],
+			"drapeau": "garde_pris_deux_fois"
+		},
+		"excuse_pli_2": {
+			"texte": "DLG_GARDE_REPONSE_PLI_2",
+			"ajouter": {
+				"mefiance_garnison": 1
+			},
+			"fin": true
+		},
+		"excuse_greffier_2": {
+			"texte": "DLG_GARDE_REPONSE_GREFFIER_2",
+			"ajouter": {
+				"mefiance_garnison": 1
+			},
+			"fin": true
+		},
+		"excuse_perdu_2": {
+			"texte": "DLG_GARDE_REPONSE_PERDU_2",
+			"ajouter": {
+				"mefiance_garnison": 2
+			},
+			"fin": true
+		},
+		"repris2": {
+			"texte": "DLG_GARDE_REPRIS2",
+			"choix": [
+				{
+					"texte": "DLG_GARDE_EXCUSE_PLI",
+					"vers": "excuse_pli_3"
+				},
+				{
+					"texte": "DLG_GARDE_EXCUSE_GREFFIER",
+					"vers": "excuse_greffier_3"
+				},
+				{
+					"texte": "DLG_GARDE_EXCUSE_PERDU",
+					"vers": "excuse_perdu_3"
+				}
+			]
+		},
+		"excuse_pli_3": {
+			"texte": "DLG_GARDE_REPONSE_PLI_3",
+			"ajouter": {
+				"mefiance_garnison": 1
+			},
+			"fin": true
+		},
+		"excuse_greffier_3": {
+			"texte": "DLG_GARDE_REPONSE_GREFFIER_3",
+			"ajouter": {
+				"mefiance_garnison": 1
+			},
+			"fin": true
+		},
+		"excuse_perdu_3": {
+			"texte": "DLG_GARDE_REPONSE_PERDU_3",
+			"ajouter": {
+				"mefiance_garnison": 2
+			},
+			"fin": true
+		},
+		"grillee": {
+			"texte": "DLG_GARDE_GRILLEE",
+			"fin": true
+		}
 	}
 }
