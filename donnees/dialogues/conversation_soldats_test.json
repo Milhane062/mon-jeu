@@ -1,0 +1,10 @@
+{
+	"id": "conversation_soldats_test",
+	"repliques": [
+		{ "qui": 0, "texte": "ECOUTE_SOLDATS_1", "memorisable": "paroles_soldats_convoi" },
+		{ "qui": 1, "texte": "ECOUTE_SOLDATS_2" },
+		{ "qui": 0, "texte": "ECOUTE_SOLDATS_3", "memorisable": "paroles_soldats_solde" },
+		{ "qui": 1, "texte": "ECOUTE_SOLDATS_4" }
+	],
+	"reaction_repere": "ECOUTE_SOLDATS_REPERE"
+}

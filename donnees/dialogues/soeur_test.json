@@ -2,18 +2,74 @@
 	"id": "soeur_test",
 	"nom": "PNJ_SOEUR_NOM",
 	"debut": "accueil",
+	"debuts_conditionnels": [
+		{
+			"si": "soeur_a_donne_piste",
+			"noeud": "rappel"
+		},
+		{
+			"si": "greffier_a_avoue",
+			"noeud": "aide"
+		}
+	],
 	"ferme": "fin",
 	"mefiance_max": 2,
-	"reactions_echec": ["DLG_SOEUR_ECHEC"],
+	"reactions_echec": [
+		"DLG_SOEUR_ECHEC"
+	],
 	"noeuds": {
-		"accueil": { "texte": "DLG_SOEUR_ACCUEIL", "choix": [
-			{ "texte": "DLG_SOEUR_CHOIX_COMPRENDRE", "vers": "fils" },
-			{ "texte": "DLG_SOEUR_CHOIX_RIEN", "vers": "partir" }
-		] },
-		"fils": { "texte": "DLG_SOEUR_FILS", "suite": "soldats" },
-		"soldats": { "texte": "DLG_SOEUR_SOLDATS", "memorisable": "paroles_soeur_soldats", "suite": "ecrire" },
-		"ecrire": { "texte": "DLG_SOEUR_ECRIRE", "memorisable": "paroles_soeur_ecrire", "suite": "fin" },
-		"fin": { "texte": "DLG_SOEUR_FIN", "fin": true },
-		"partir": { "texte": "DLG_SOEUR_PARTIR", "fin": true }
+		"accueil": {
+			"texte": "DLG_SOEUR_ACCUEIL",
+			"choix": [
+				{
+					"texte": "DLG_SOEUR_CHOIX_COMPRENDRE",
+					"vers": "fils"
+				},
+				{
+					"texte": "DLG_SOEUR_CHOIX_RIEN",
+					"vers": "partir"
+				}
+			]
+		},
+		"fils": {
+			"texte": "DLG_SOEUR_FILS",
+			"suite": "soldats"
+		},
+		"soldats": {
+			"texte": "DLG_SOEUR_SOLDATS",
+			"memorisable": "paroles_soeur_soldats",
+			"suite": "ecrire"
+		},
+		"ecrire": {
+			"texte": "DLG_SOEUR_ECRIRE",
+			"memorisable": "paroles_soeur_ecrire",
+			"suite": "fin"
+		},
+		"fin": {
+			"texte": "DLG_SOEUR_FIN",
+			"fin": true
+		},
+		"partir": {
+			"texte": "DLG_SOEUR_PARTIR",
+			"fin": true
+		},
+		"aide": {
+			"texte": "DLG_SOEUR_AIDE",
+			"suite": "piste"
+		},
+		"piste": {
+			"texte": "DLG_SOEUR_PISTE",
+			"memorisable": "paroles_soeur_piste",
+			"drapeau": "soeur_a_donne_piste",
+			"suite": "piste_fin"
+		},
+		"piste_fin": {
+			"texte": "DLG_SOEUR_PISTE_FIN",
+			"fin": true
+		},
+		"rappel": {
+			"texte": "DLG_SOEUR_RAPPEL",
+			"fin": true
+		}
 	}
 }

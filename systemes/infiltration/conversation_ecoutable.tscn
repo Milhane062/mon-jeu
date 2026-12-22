@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://systemes/infiltration/conversation_ecoutable.gd" id="1_conv"]
+
+[sub_resource type="CapsuleShape3D" id="Forme"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_soldat"]
+albedo_color = Color(0.25, 0.28, 0.38, 1)
+
+[sub_resource type="CapsuleMesh" id="Maillage"]
+material = SubResource("Mat_soldat")
+radius = 0.35
+height = 1.8
+
+[node name="ConversationEcoutable" type="Node3D"]
+script = ExtResource("1_conv")
+
+[node name="Personnage1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Personnage1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Forme")
+
+[node name="Corps" type="MeshInstance3D" parent="Personnage1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("Maillage")
+
+[node name="Replique" type="Label3D" parent="Personnage1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+no_depth_test = true
+font_size = 36
+outline_size = 10
+width = 700.0
+autowrap_mode = 3
+
+[node name="Personnage2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Personnage2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Forme")
+
+[node name="Corps" type="MeshInstance3D" parent="Personnage2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("Maillage")
+
+[node name="Replique" type="Label3D" parent="Personnage2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+no_depth_test = true
+font_size = 36
+outline_size = 10
+width = 700.0
+autowrap_mode = 3
+
+[node name="Bulle" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+billboard = 1
+no_depth_test = true
+text = "…"
+visibility_range_end = 35.0
+font_size = 120
+outline_size = 16

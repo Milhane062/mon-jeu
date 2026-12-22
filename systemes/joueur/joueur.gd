@@ -15,6 +15,8 @@ extends CharacterBody3D
 @export var multiplicateur_gravite_montee: float = 1.3
 ## Gravité encore plus forte en retombant : saut plus court et plus réaliste.
 @export var multiplicateur_gravite_chute: float = 1.9
+## Vitesse en position accroupie (touche C), en mètres par seconde.
+@export var vitesse_accroupi: float = 2.2
 ## Rapidité pour atteindre la vitesse voulue (plus grand = plus nerveux).
 @export var acceleration: float = 12.0
 ## Rapidité avec laquelle le modèle se tourne vers la direction de marche.
@@ -23,8 +25,43 @@ extends CharacterBody3D
 ## Gravité lue dans les réglages du projet (Physique > 3D).
 var _gravite: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+## Hauteur de la caméra (et de la tête) debout et accroupi, en mètres.
+const HAUTEUR_TETE_DEBOUT := 1.6
+const HAUTEUR_TETE_ACCROUPI := 0.95
+const HAUTEUR_CORPS_DEBOUT := 1.8
+const HAUTEUR_CORPS_ACCROUPI := 1.1
+
 @onready var _camera: Node3D = %CameraTroisiemePersonne
 @onready var _modele: Node3D = %Modele
+@onready var _collision: CollisionShape3D = $Collision
+
+var _accroupi := false
+
+
+func _ready() -> void:
+	# La forme de collision est dupliquée pour pouvoir la modifier sans
+	# toucher aux autres personnages qui utiliseraient la même ressource.
+	_collision.shape = _collision.shape.duplicate()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("accroupir"):
+		_accroupi = not _accroupi
+		var forme: CapsuleShape3D = _collision.shape
+		forme.height = HAUTEUR_CORPS_ACCROUPI if _accroupi else HAUTEUR_CORPS_DEBOUT
+		_collision.position.y = forme.height / 2.0
+		# Provisoire, en attendant de vraies animations : la capsule s'écrase.
+		_modele.scale.y = HAUTEUR_CORPS_ACCROUPI / HAUTEUR_CORPS_DEBOUT if _accroupi else 1.0
+
+
+## Vrai si le joueur est accroupi (plus discret, plus lent).
+func est_accroupi() -> bool:
+	return _accroupi
+
+
+## Position de la tête, utilisée par les ennemis pour savoir s'ils le voient.
+func position_tete() -> Vector3:
+	return global_position + Vector3.UP * (HAUTEUR_TETE_ACCROUPI if _accroupi else HAUTEUR_TETE_DEBOUT)
 
 
 func _physics_process(delta: float) -> void:
@@ -35,7 +72,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y -= _gravite * multiplicateur * delta
 
 	# 2. Saut.
-	if Input.is_action_just_pressed("sauter") and is_on_floor():
+	if Input.is_action_just_pressed("sauter") and is_on_floor() and not _accroupi:
 		velocity.y = force_saut
 
 	# 3. Direction voulue, d'après les touches et l'orientation de la caméra.
@@ -47,6 +84,8 @@ func _physics_process(delta: float) -> void:
 
 	# 4. Vitesse horizontale, avec un peu d'inertie pour que ce soit fluide.
 	var vitesse := vitesse_course if Input.is_action_pressed("courir") else vitesse_marche
+	if _accroupi:
+		vitesse = vitesse_accroupi
 	var cible := direction * vitesse
 	var horizontal := Vector3(velocity.x, 0.0, velocity.z)
 	horizontal = horizontal.lerp(cible, clampf(acceleration * delta, 0.0, 1.0))
@@ -54,6 +93,10 @@ func _physics_process(delta: float) -> void:
 	velocity.z = horizontal.z
 
 	move_and_slide()
+
+	# La caméra descend en douceur quand on s'accroupit.
+	var hauteur_camera := HAUTEUR_TETE_ACCROUPI if _accroupi else HAUTEUR_TETE_DEBOUT
+	_camera.position.y = lerpf(_camera.position.y, hauteur_camera - 0.1, clampf(10.0 * delta, 0.0, 1.0))
 
 	# 5. Le modèle regarde dans la direction de marche.
 	if direction.length() > 0.1:

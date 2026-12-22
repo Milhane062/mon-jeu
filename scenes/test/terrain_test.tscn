@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://systemes/enquete/detail_memorisable.tscn" id="5_detail"]
 [ext_resource type="PackedScene" path="res://systemes/dialogues/pnj.tscn" id="7_pnj"]
 [ext_resource type="PackedScene" path="res://systemes/enquete/carnet.tscn" id="6_carnet"]
+[ext_resource type="PackedScene" path="res://systemes/infiltration/conversation_ecoutable.tscn" id="8_conv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Ciel_mat"]
 sky_top_color = Color(0.22, 0.27, 0.36, 1)
@@ -37,6 +38,13 @@ uv1_triplanar = true
 [sub_resource type="StandardMaterial3D" id="Mat_bloc"]
 albedo_color = Color(0.45, 0.47, 0.52, 1)
 roughness = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_Barriere"]
+size = Vector3(0.4, 1.2, 3)
+
+[sub_resource type="BoxMesh" id="Mesh_Barriere"]
+material = SubResource("Mat_bloc")
+size = Vector3(0.4, 1.2, 3)
 
 [sub_resource type="BoxShape3D" id="Shape_sol"]
 size = Vector3(80, 1, 80)
@@ -240,6 +248,19 @@ fichier_dialogue = "res://donnees/dialogues/greffier_test.json"
 cle_nom = "PNJ_GREFFIER_NOM"
 couleur = Color(0.25, 0.45, 0.4, 1)
 
+[node name="Barriere" type="StaticBody3D" parent="Decor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.6, -18)
+
+[node name="Collision" type="CollisionShape3D" parent="Decor/Barriere"]
+shape = SubResource("Shape_Barriere")
+
+[node name="Maillage" type="MeshInstance3D" parent="Decor/Barriere"]
+mesh = SubResource("Mesh_Barriere")
+
+[node name="ConversationSoldats" parent="." instance=ExtResource("8_conv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+fichier = "res://donnees/dialogues/conversation_soldats_test.json"
+
 [node name="Carnet" parent="." instance=ExtResource("6_carnet")]
 
 [node name="Joueur" parent="." instance=ExtResource("1_joueur")]
@@ -250,7 +271,7 @@ couleur = Color(0.25, 0.45, 0.4, 1)
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 520.0
-offset_bottom = 240.0
+offset_bottom = 270.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.85)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
 script = ExtResource("2_aide")

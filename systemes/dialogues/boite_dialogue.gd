@@ -4,6 +4,9 @@ extends CanvasLayer
 ## Un dialogue est décrit dans un fichier JSON (donnees/dialogues/) sous forme
 ## de « nœuds » : une réplique, puis soit « Continuer », soit des choix.
 ##
+## Un dialogue peut commencer différemment selon l'état de la partie
+## (« debuts_conditionnels »).
+##
 ## Mécaniques :
 ## - **Mémoriser (F)** : si la réplique affichée est marquée « memorisable »,
 ##   le joueur peut la fixer comme souvenir.
@@ -48,8 +51,19 @@ func ouvrir(chemin: String) -> void:
 	_panneau.visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	var depart: String = _donnees["ferme"] if _est_ferme() else _donnees["debut"]
-	_aller(depart)
+	_aller(_noeud_de_depart())
+
+
+## Choisit le nœud de départ : fermé, sinon le premier « début conditionnel »
+## dont le drapeau est vrai (ex. la sœur parle autrement une fois qu'on l'a
+## aidée), sinon le début normal.
+func _noeud_de_depart() -> String:
+	if _est_ferme():
+		return _donnees["ferme"]
+	for condition in _donnees.get("debuts_conditionnels", []):
+		if EtatJeu.lire(condition["si"], false):
+			return condition["noeud"]
+	return _donnees["debut"]
 
 
 func est_actif() -> bool:
