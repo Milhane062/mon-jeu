@@ -13,6 +13,7 @@ Le plus récent en haut de chaque section.
 - **Étape 3 testée par Milhane** : tout fonctionne. Retours : le carnet doit être plus esthétique (prévu) et **la mécanique de liaison est à revoir** (« c'est le jeu qui trouve les conclusions »). Les alternatives proposées (phrases à trous, questions ouvertes, mélange) ne l'enchantent pas : il trouve l'enquête « ennuyeuse, pas assez amusante ». Il consulte Gemini avec un prompt complet (`conception/prompt_gemini_enquete.md`) ; il renverra l'idée retenue pour avis. **Ne pas recoder la mécanique avant.**
 - 2026-12-22 : Milhane a envoyé sa discussion avec Gemini. Direction proposée : **une enquête vécue dans le monde 3D** plutôt que dans un menu. Des **pistes** (questions claires qui servent d'objectifs) découpées en **petites missions**. On **observe et mémorise** des détails, on **écoute** les conversations à couvert, on fait un **« duel verbal »** où l'on présente le bon souvenir pour faire craquer un PNJ, et on se poste **au bon endroit, au bon moment** (embuscade, filature). Filets anti-blocage : les rumeurs payantes de l'aubergiste et une concentration mémorielle limitée. Gardé pour plus tard : la falsification de documents (pour les choix de fin de province) et l'« écho mémoriel » (scène figée, pour le tutoriel du don). En attente de la validation de Milhane sur la direction et l'ordre des étapes.
 - 2026-12-22 : ce que Milhane aime le plus : **appuyer sur une touche pour enregistrer un souvenir**, aussi pendant une conversation (pour retenir une phrase). Il a demandé une explication simple du duel verbal.
+- 2026-12-22 : **direction validée par Milhane** (« oui on fait ça »). Voix : **texte seul pendant le développement** ; on testera plus tard une synthèse vocale libre (Piper) sur quelques scènes clés, une fois la province 1 finie. **Prototype du duel verbal codé**, en attente de son test.
 
 ---
 
@@ -37,6 +38,8 @@ Le plus récent en haut de chaque section.
 | 2026-12-20 | Ajouts retenus pour l'accroche | (1) La scène du meurtre sert d'introduction / tutoriel à la mémoire parfaite (principe validé, forme à adapter). (2) Le réfugié tué est de Morvane : première fissure dans la fierté du héros. (3) Seulement la version officielle « légitime défense » ; **le but du héros est de tuer le commandant discrètement**, pas de convaincre l'opinion (ce qui le mettrait en danger). Gardé de côté, non exclu : le dilemme « frapper vite ou rester caché ». |
 | 2026-12-20 | **Retours de Milhane sur l'enquête (v2)** | Mission officielle = **renseignement** ; le désir de tuer le commandant naît du meurtre. Le héros analyse avant d'agir. Le réfugié accuse le commandant de **détourner les rations**. L'enrôlement forcé est une **information stratégique** à transmettre à Aldrenne (garnison plus faible qu'annoncé = point d'attaque). Personnages gardés : commandant, victime, sœur, jeune soldat, greffier, aubergiste, sergent, inspecteur. Retirés : guérisseuse, marchand de grain. Enquête qui fait réfléchir sans être trop dure : pas de fausse piste ajoutée en province 1. |
 | 2026-12-20 | **Écran d'enquête : option C (carnet + mur d'indices)** | Choix de Milhane, pour visualiser le rendu dès le test. Onglet « Notes » (liste, détail, bouton Relier) et onglet « Mur » (fiches épinglées, fils rouges, fiches déplaçables, liaison en cliquant sur deux fiches). Le jeu est en pause quand le carnet est ouvert. |
+| 2026-12-22 | **Mécanique d'enquête : mémoriser (F) + duel verbal** | Le joueur fixe des souvenirs avec F : un détail du décor (rien n'est ramassé) ou une phrase pendant un dialogue. Dans un dialogue, sur un mensonge, l'option « Contredire » permet de citer un souvenir (le héros le dit à voix haute, mot pour mot). Bon souvenir : le personnage craque. Mauvais : sa méfiance monte ; au maximum (2), il se ferme pour de bon. Les déductions automatiques (liaison de deux fiches) sont supprimées ; le mur reste un simple tableau visuel. Le héros ne commente jamais la solution : c'est le joueur qui fait le lien. |
+| 2026-12-22 | Voix des personnages : texte seul pour l'instant | Gratuit et modifiable à volonté. Piper (synthèse vocale libre, à vérifier licence par voix) à tester plus tard sur quelques scènes. |
 | 2026-12-20 | Combat : héros fort, piste de l'épée | Idée de Milhane, à détailler à l'étape 5 (combat), pas avant. |
 | 2026-12-20 | Commandes en touches « physiques » | ZQSD sur AZERTY (= WASD sur QWERTY) + flèches, Maj pour courir, Espace pour sauter. Déclarées dans `project.godot` (Projet > Paramètres > Contrôles). |
 | 2026-12-20 | Personnage provisoire = capsule rouge | Remplacée plus tard par le vrai héros. Seul le nœud `Modele` tourne ; le corps physique ne tourne pas (la caméra ne tourne donc qu'avec la souris). |
@@ -47,6 +50,16 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ---
 
 ## Fait
+
+### 2026-12-22 : Prototype « mémoriser + duel verbal »
+- `systemes/enquete/enquete.gd` réécrit : il ne gère plus que la **mémoire** (souvenirs fixés). Déductions automatiques supprimées.
+- `systemes/enquete/detail_memorisable.tscn` : détail du décor à mémoriser avec F (remplace les indices ramassables, supprimés).
+- `systemes/dialogues/boite_dialogue.tscn` (autoload `BoiteDialogue`) : dialogues en texte seul lus depuis `donnees/dialogues/*.json`, avec choix, phrases mémorisables (F), option « Contredire », jauge de méfiance, fermeture définitive.
+- `systemes/dialogues/pnj.tscn` : PNJ provisoire (capsule colorée, nom au-dessus, E pour parler).
+- `systemes/sauvegarde/etat_jeu.gd` (autoload `EtatJeu`) : drapeaux de la partie (méfiance, fermeture, aveux…), base de la future sauvegarde.
+- Carnet simplifié : onglet « Souvenirs » + « Mur » (tableau visuel, fiches déplaçables, sans jugement).
+- Scène de test : 3 détails (affiche, avis de désertion, registre sur le gros cube) et 2 PNJ (la sœur, le greffier qui ment deux fois).
+- Vérifié dans le cloud : mémorisation d'un détail et de phrases, mauvais souvenir (méfiance), bons souvenirs (deux aveux, drapeau enregistré), deux erreurs (greffier fermé, y compris à la réouverture), captures d'écran.
 
 ### 2026-12-20 : Étape 3 (système d'enquête minimal)
 - `systemes/enquete/enquete.gd` : gestionnaire chargé au démarrage (autoload `Enquete`) ; lit une enquête en JSON, retient les éléments connus, vérifie les liaisons. Une déduction peut être reliée à son tour (chaînes de raisonnement).
@@ -86,7 +99,9 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 - [x] **Étape 0** : validée par Milhane le 2026-12-20 (Godot 4.8 installé, projet importé, écran de démarrage affiché avec F5).
 - [x] **Étape 1** : validée. Retours de Milhane : vitesse de marche bonne, souris et touches OK, comportement de la caméra contre les murs conforme à ce qu'il veut, graphismes OK ; saut trop long → corrigé.
 - [x] **Étape 2** : validée le 2026-12-20 (enquête v2 validée).
-- [ ] **Étape 3** : codée ; Milhane doit la tester et donner son avis sur le rendu.
+- [x] **Étape 3** : premier prototype testé (carnet + mur) ; mécanique remplacée par « mémoriser + duel verbal ».
+- [ ] **Duel verbal** : Milhane doit le tester et dire s'il le trouve amusant.
+- [ ] Ensuite (ordre validé) : écoute discrète et moments de la journée → infiltration minimale → combat minimal → province 1 (avec pistes, écho mémoriel du meurtre, embuscade du convoi, falsification pour la fin).
 - [ ] Plus tard (étape 3 bis ou habillage) : sauvegarder l'état de l'enquête, passer l'interface du carnet dans une scène éditable, l'habiller (papier, écriture).
 - [ ] Plus tard : proposer le pipeline images IA vers modèles 3D, en cohérence avec le style C.
 

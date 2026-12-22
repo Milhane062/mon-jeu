@@ -1,0 +1,25 @@
+{
+	"id": "greffier_test",
+	"nom": "PNJ_GREFFIER_NOM",
+	"debut": "accueil",
+	"ferme": "ferme",
+	"mefiance_max": 2,
+	"reactions_echec": ["DLG_GREFFIER_ECHEC_1", "DLG_GREFFIER_ECHEC_2"],
+	"noeuds": {
+		"accueil": { "texte": "DLG_GREFFIER_ACCUEIL", "choix": [
+			{ "texte": "DLG_GREFFIER_CHOIX_REFUGIE", "vers": "mensonge1" },
+			{ "texte": "DLG_GREFFIER_CHOIX_RIEN", "vers": "partir" }
+		] },
+		"mensonge1": { "texte": "DLG_GREFFIER_MENSONGE1",
+			"contredire": { "bon": "paroles_soeur_ecrire", "reussite": "aveu1" },
+			"choix": [ { "texte": "DLG_GREFFIER_CHOIX_CROIRE", "vers": "partir" } ] },
+		"aveu1": { "texte": "DLG_GREFFIER_AVEU1", "suite": "mensonge2" },
+		"mensonge2": { "texte": "DLG_GREFFIER_MENSONGE2",
+			"contredire": { "bon": "paroles_soeur_soldats", "reussite": "aveu2" },
+			"choix": [ { "texte": "DLG_GREFFIER_CHOIX_CROIRE", "vers": "partir" } ] },
+		"aveu2": { "texte": "DLG_GREFFIER_AVEU2", "memorisable": "paroles_greffier_porte_est", "suite": "aveu3" },
+		"aveu3": { "texte": "DLG_GREFFIER_AVEU3", "drapeau": "greffier_a_avoue", "fin": true },
+		"ferme": { "texte": "DLG_GREFFIER_FERME", "fin": true },
+		"partir": { "texte": "DLG_GREFFIER_PARTIR", "fin": true }
+	}
+}

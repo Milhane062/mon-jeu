@@ -9,6 +9,7 @@ func _ready() -> void:
 		tr("AIDE_SAUTER"),
 		tr("AIDE_CAMERA"),
 		tr("AIDE_SOURIS"),
-		tr("AIDE_EXAMINER"),
+		tr("AIDE_PARLER"),
+		tr("AIDE_MEMORISER"),
 		tr("AIDE_CARNET"),
 	])

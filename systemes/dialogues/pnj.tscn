@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://systemes/dialogues/pnj.gd" id="1_pnj"]
+
+[sub_resource type="CapsuleShape3D" id="Corps_forme"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="Corps_maillage"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="Zone_forme"]
+radius = 2.2
+
+[node name="PNJ" type="StaticBody3D"]
+script = ExtResource("1_pnj")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Corps_forme")
+
+[node name="Corps" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("Corps_maillage")
+
+[node name="Zone" type="Area3D" parent="."]
+
+[node name="Forme" type="CollisionShape3D" parent="Zone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Zone_forme")
+
+[node name="Nom" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+billboard = 1
+font_size = 40
+outline_size = 8
+
+[node name="Invite" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+billboard = 1
+no_depth_test = true
+font_size = 44
+outline_size = 10

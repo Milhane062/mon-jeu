@@ -1,0 +1,19 @@
+{
+	"id": "soeur_test",
+	"nom": "PNJ_SOEUR_NOM",
+	"debut": "accueil",
+	"ferme": "fin",
+	"mefiance_max": 2,
+	"reactions_echec": ["DLG_SOEUR_ECHEC"],
+	"noeuds": {
+		"accueil": { "texte": "DLG_SOEUR_ACCUEIL", "choix": [
+			{ "texte": "DLG_SOEUR_CHOIX_COMPRENDRE", "vers": "fils" },
+			{ "texte": "DLG_SOEUR_CHOIX_RIEN", "vers": "partir" }
+		] },
+		"fils": { "texte": "DLG_SOEUR_FILS", "suite": "soldats" },
+		"soldats": { "texte": "DLG_SOEUR_SOLDATS", "memorisable": "paroles_soeur_soldats", "suite": "ecrire" },
+		"ecrire": { "texte": "DLG_SOEUR_ECRIRE", "memorisable": "paroles_soeur_ecrire", "suite": "fin" },
+		"fin": { "texte": "DLG_SOEUR_FIN", "fin": true },
+		"partir": { "texte": "DLG_SOEUR_PARTIR", "fin": true }
+	}
+}
