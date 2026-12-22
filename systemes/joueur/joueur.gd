@@ -30,6 +30,9 @@ const HAUTEUR_TETE_DEBOUT := 1.6
 const HAUTEUR_TETE_ACCROUPI := 0.95
 const HAUTEUR_CORPS_DEBOUT := 1.8
 const HAUTEUR_CORPS_ACCROUPI := 1.1
+## Accroupi, la caméra reste un peu plus haut que la tête, pour voir
+## par-dessus une barrière basse (comme dans la plupart des jeux d'infiltration).
+const HAUTEUR_CAMERA_ACCROUPI := 1.45
 
 @onready var _camera: Node3D = %CameraTroisiemePersonne
 @onready var _modele: Node3D = %Modele
@@ -95,8 +98,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	# La caméra descend en douceur quand on s'accroupit.
-	var hauteur_camera := HAUTEUR_TETE_ACCROUPI if _accroupi else HAUTEUR_TETE_DEBOUT
-	_camera.position.y = lerpf(_camera.position.y, hauteur_camera - 0.1, clampf(10.0 * delta, 0.0, 1.0))
+	var hauteur_camera := HAUTEUR_CAMERA_ACCROUPI if _accroupi else HAUTEUR_TETE_DEBOUT - 0.1
+	_camera.position.y = lerpf(_camera.position.y, hauteur_camera, clampf(10.0 * delta, 0.0, 1.0))
 
 	# 5. Le modèle regarde dans la direction de marche.
 	if direction.length() > 0.1:

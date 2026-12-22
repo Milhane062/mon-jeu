@@ -4,9 +4,12 @@ extends Node3D
 ##
 ## - De loin : une bulle « … » flotte au-dessus d'eux (ils parlent, mais on
 ##   n'entend rien).
-## - Dans la zone d'écoute, **sans être vu** : les répliques s'affichent
-##   au-dessus de celui qui parle. Une réplique importante peut être
+## - Dans la zone d'écoute, **sans être vu** : les répliques s'affichent en
+##   sous-titres en bas de l'écran (avec le nom de celui qui parle, et un
+##   petit « … » au-dessus de lui). Une réplique importante peut être
 ##   mémorisée avec F.
+## - La conversation n'a lieu qu'à certains moments de la journée
+##   (`moments`), sinon les personnages ne sont pas là.
 ## - **Repéré** (trop près, ou visible dans leur champ de vision) : ils se
 ##   taisent et réagissent. Ils reprennent un peu plus tard, une fois le
 ##   héros parti.
@@ -27,10 +30,15 @@ extends Node3D
 @export var duree_replique: float = 4.0
 ## Pause avant que la conversation ne reprenne depuis le début.
 @export var pause_avant_reprise: float = 12.0
+## Moments de la journée où la conversation a lieu (vide = toujours).
+@export var moments: PackedStringArray = []
 
 @onready var _personnages: Array[Node3D] = [$Personnage1, $Personnage2]
 @onready var _bulle: Label3D = $Bulle
-@onready var _repliques: Array[Label3D] = [$Personnage1/Replique, $Personnage2/Replique]
+@onready var _sous_titre: PanelContainer = %SousTitre
+@onready var _nom_parleur: Label = %NomParleur
+@onready var _texte_replique: Label = %TexteReplique
+@onready var _invite: Label = %InviteMemoire
 
 enum Etat { PARLE, PAUSE }
 
@@ -47,6 +55,22 @@ func _ready() -> void:
 	_personnages[0].look_at(_personnages[1].global_position, Vector3.UP)
 	_personnages[1].look_at(_personnages[0].global_position, Vector3.UP)
 	_effacer_repliques()
+	EtatJeu.moment_change.connect(func(_m): _verifier_moment())
+	_verifier_moment()
+
+
+## Présents seulement aux bons moments de la journée.
+func _verifier_moment() -> void:
+	var present := moments.is_empty() or EtatJeu.moment in moments
+	visible = present
+	process_mode = Node.PROCESS_MODE_INHERIT if present else Node.PROCESS_MODE_DISABLED
+	for personnage in _personnages:
+		personnage.get_node("Collision").disabled = not present
+	if not present:
+		_effacer_repliques()
+		_etat = Etat.PARLE
+		_index = 0
+		_chrono = 0.0
 
 
 func _process(delta: float) -> void:
@@ -55,6 +79,7 @@ func _process(delta: float) -> void:
 
 	if _etat == Etat.PAUSE:
 		_bulle.visible = false
+		_souvenir_affiche = ""
 		if _chrono >= pause_avant_reprise and (joueur == null or not _dans_zone(joueur)):
 			_etat = Etat.PARLE
 			_index = 0
@@ -75,16 +100,22 @@ func _process(delta: float) -> void:
 		_reagir()
 		return
 
-	_bulle.visible = not ecoute
 	_effacer_repliques()
-	if ecoute:
-		var replique: Dictionary = _donnees["repliques"][_index]
-		var etiquette := _repliques[int(replique["qui"])]
-		etiquette.text = tr(replique["texte"])
-		_souvenir_affiche = replique.get("memorisable", "")
-		if _souvenir_affiche != "":
-			var invite := tr("INVITE_MEMORISE") if Enquete.est_connu(_souvenir_affiche) else tr("INVITE_MEMORISER")
-			etiquette.text += "\n" + invite
+	_bulle.visible = true
+	if not ecoute:
+		_bulle.position = Vector3(0, 2.4, 0)
+		_bulle.font_size = 120
+		return
+	# Sous-titres + petit « … » au-dessus de celui qui parle.
+	var replique: Dictionary = _donnees["repliques"][_index]
+	var qui := int(replique["qui"])
+	_bulle.position = _personnages[qui].position + Vector3(0, 2.2, 0)
+	_bulle.font_size = 70
+	_afficher(tr(_donnees["noms"][qui]), tr(replique["texte"]))
+	_souvenir_affiche = replique.get("memorisable", "")
+	if _souvenir_affiche != "":
+		_invite.text = tr("INVITE_MEMORISE") if Enquete.est_connu(_souvenir_affiche) else tr("INVITE_MEMORISER")
+		_invite.visible = true
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -96,8 +127,11 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Repéré : ils se taisent, l'un d'eux réagit, puis pause.
 func _reagir() -> void:
 	_effacer_repliques()
-	_repliques[0].text = tr(_donnees["reaction_repere"])
+	_afficher(tr(_donnees["noms"][0]), tr(_donnees["reaction_repere"]))
 	_passer_en_pause()
+	# La réaction reste affichée quelques secondes.
+	get_tree().create_timer(3.0).timeout.connect(func():
+		if _etat == Etat.PAUSE: _sous_titre.visible = false)
 
 
 func _passer_en_pause() -> void:
@@ -107,9 +141,16 @@ func _passer_en_pause() -> void:
 	_bulle.visible = false
 
 
+func _afficher(nom: String, texte: String) -> void:
+	_nom_parleur.text = nom
+	_texte_replique.text = texte
+	_invite.visible = false
+	_sous_titre.visible = true
+
+
 func _effacer_repliques() -> void:
-	for etiquette in _repliques:
-		etiquette.text = ""
+	_sous_titre.visible = false
+	_invite.visible = false
 	_souvenir_affiche = ""
 
 

@@ -93,3 +93,6 @@ SOUV_SOLDATS_CONVOI_CITATION,"Vos propres soldats le disent : un convoi part dem
 SOUV_SOLDATS_SOLDE_TITRE,Les soldats : « il touche leur solde »
 SOUV_SOLDATS_SOLDE_TEXTE,"« Tant que le registre est plein, le commandant s'en moque. Il touche leur solde, pas eux. »"
 SOUV_SOLDATS_SOLDE_CITATION,"Vos soldats le savent tous : tant que le registre est plein, le commandant touche la solde des réfugiés."
+PNJ_SOLDAT_1_NOM,Soldat ivre
+PNJ_SOLDAT_2_NOM,Soldat inquiet
+AIDE_MOMENT,"T (test) : passer au moment suivant (jour, soir, nuit)"

@@ -13,4 +13,5 @@ func _ready() -> void:
 		tr("AIDE_PARLER"),
 		tr("AIDE_MEMORISER"),
 		tr("AIDE_CARNET"),
+		tr("AIDE_MOMENT"),
 	])

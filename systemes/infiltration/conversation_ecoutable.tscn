@@ -1,6 +1,17 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://systemes/infiltration/conversation_ecoutable.gd" id="1_conv"]
+
+[sub_resource type="StyleBoxFlat" id="Fond_sous_titre"]
+bg_color = Color(0.05, 0.05, 0.06, 0.72)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
 
 [sub_resource type="CapsuleShape3D" id="Forme"]
 radius = 0.35
@@ -28,14 +39,6 @@ shape = SubResource("Forme")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("Maillage")
 
-[node name="Replique" type="Label3D" parent="Personnage1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
-billboard = 1
-no_depth_test = true
-font_size = 36
-outline_size = 10
-width = 700.0
-autowrap_mode = 3
 
 [node name="Personnage2" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0)
@@ -48,14 +51,6 @@ shape = SubResource("Forme")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("Maillage")
 
-[node name="Replique" type="Label3D" parent="Personnage2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
-billboard = 1
-no_depth_test = true
-font_size = 36
-outline_size = 10
-width = 700.0
-autowrap_mode = 3
 
 [node name="Bulle" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
@@ -65,3 +60,47 @@ text = "…"
 visibility_range_end = 35.0
 font_size = 120
 outline_size = 16
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="SousTitre" type="PanelContainer" parent="Interface"]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -170.0
+offset_right = 560.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Fond_sous_titre")
+
+[node name="Colonne" type="VBoxContainer" parent="Interface/SousTitre"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="NomParleur" type="Label" parent="Interface/SousTitre/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.66, 0.72, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="TexteReplique" type="Label" parent="Interface/SousTitre/Colonne"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.88, 0.86, 1)
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+
+[node name="InviteMemoire" type="Label" parent="Interface/SousTitre/Colonne"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.75, 0.95, 1)
+theme_override_font_sizes/font_size = 18

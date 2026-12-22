@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://systemes/dialogues/pnj.tscn" id="7_pnj"]
 [ext_resource type="PackedScene" path="res://systemes/enquete/carnet.tscn" id="6_carnet"]
 [ext_resource type="PackedScene" path="res://systemes/infiltration/conversation_ecoutable.tscn" id="8_conv"]
+[ext_resource type="Script" path="res://systemes/monde/eclairage_moment.gd" id="9_eclairage"]
 
 [sub_resource type="ProceduralSkyMaterial" id="Ciel_mat"]
 sky_top_color = Color(0.22, 0.27, 0.36, 1)
@@ -127,6 +128,11 @@ transform = Transform3D(0.8660254, -0.3535534, 0.3535534, 0, 0.7071068, 0.707106
 light_color = Color(1, 0.93, 0.82, 1)
 shadow_enabled = true
 directional_shadow_max_distance = 60.0
+
+[node name="EclairageMoment" type="Node" parent="." node_paths=PackedStringArray("soleil", "environnement")]
+script = ExtResource("9_eclairage")
+soleil = NodePath("../Soleil")
+environnement = NodePath("../Environnement")
 
 [node name="Sol" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -249,7 +255,7 @@ cle_nom = "PNJ_GREFFIER_NOM"
 couleur = Color(0.25, 0.45, 0.4, 1)
 
 [node name="Barriere" type="StaticBody3D" parent="Decor"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.6, -18)
+transform = Transform3D(0.75471, 0, -0.65606, 0, 1, 0, 0.65606, 0, 0.75471, 3.3, 0.6, -21.6)
 
 [node name="Collision" type="CollisionShape3D" parent="Decor/Barriere"]
 shape = SubResource("Shape_Barriere")
@@ -260,6 +266,7 @@ mesh = SubResource("Mesh_Barriere")
 [node name="ConversationSoldats" parent="." instance=ExtResource("8_conv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
 fichier = "res://donnees/dialogues/conversation_soldats_test.json"
+moments = PackedStringArray("soir")
 
 [node name="Carnet" parent="." instance=ExtResource("6_carnet")]
 
@@ -271,7 +278,7 @@ fichier = "res://donnees/dialogues/conversation_soldats_test.json"
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 520.0
-offset_bottom = 270.0
+offset_bottom = 290.0
 theme_override_colors/font_color = Color(1, 1, 1, 0.85)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
 script = ExtResource("2_aide")
