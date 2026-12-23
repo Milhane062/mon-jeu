@@ -8,26 +8,39 @@ extends CanvasLayer
 ## (« debuts_conditionnels »).
 ##
 ## Mécaniques :
-## - **Mémoriser (F)** : si la réplique affichée est marquée « memorisable »,
-##   le joueur peut la fixer comme souvenir.
-## - **Contredire** : sur certaines répliques (des mensonges), le joueur peut
-##   citer un de ses souvenirs. Le bon souvenir fait craquer le personnage ;
-##   un mauvais fait monter sa **méfiance**. Méfiance au maximum : il se ferme
-##   (pour de bon, l'information est retenue dans EtatJeu).
+## - **Mémoire totale** : chaque réplique est retenue automatiquement (sauf les
+##   politesses, notées « banal »). F marque la réplique affichée.
+## - **Mots qui résonnent** : les passages liés à des souvenirs du héros sont
+##   soulignés, qu'ils soient vrais ou faux. Le don dit « tu sais quelque
+##   chose là-dessus », jamais « il ment ».
+## - **Contredire** : le joueur désigne le passage qu'il croit faux, puis
+##   choisit parmi les souvenirs liés (4 au maximum). Le bon souvenir fait
+##   craquer le personnage ; un mauvais fait monter sa **méfiance**. Méfiance
+##   au maximum : il se ferme pour de bon (retenu dans EtatJeu).
+##
+## Dans le JSON, un nœud peut avoir :
+##   "passages": { "<id>": { "souvenirs": [...], "bons": { souvenir: nœud } } }
+## Sans "bons", le passage est vrai : le contredire est toujours une erreur.
 ##
 ## Le jeu est en pause pendant un dialogue.
 ## L'interface est construite par le code (prototype, habillage plus tard).
 
 signal dialogue_termine(id_dialogue: String)
 
+const Passages := preload("res://systemes/dialogues/passages.gd")
+
 var _donnees: Dictionary = {}
 var _id_noeud: String = ""
 var _actif := false
 var _souvenir_de_la_ligne: String = ""
+## Passage que le joueur est en train de contredire.
+var _passage: String = ""
+## Vrai si ce dialogue a appris quelque chose au héros (pour la notification).
+var _a_retenu := false
 
 var _panneau: PanelContainer
 var _nom: Label
-var _texte: Label
+var _texte: RichTextLabel
 var _invite_memoire: Label
 var _mefiance: Label
 var _boutons: HBoxContainer
@@ -48,6 +61,7 @@ func ouvrir(chemin: String) -> void:
 		return
 	_donnees = donnees
 	_actif = true
+	_a_retenu = false
 	_panneau.visible = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -80,6 +94,8 @@ func _fermer() -> void:
 	_panneau.visible = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if _a_retenu:
+		Enquete.annoncer(tr(_donnees["nom"]))
 	dialogue_termine.emit(_donnees.get("id", ""))
 
 
@@ -87,7 +103,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not _actif:
 		return
 	if event.is_action_pressed("memoriser") and _souvenir_de_la_ligne != "":
-		Enquete.ajouter_souvenir(_souvenir_de_la_ligne)
+		Enquete.basculer_marque(_souvenir_de_la_ligne)
 		_maj_invite_memoire()
 		get_viewport().set_input_as_handled()
 
@@ -106,7 +122,30 @@ func _aller(id: String) -> void:
 	# « ajouter » : augmente des compteurs (ex. méfiance de la garnison).
 	for compteur in noeud.get("ajouter", {}):
 		EtatJeu.ecrire(compteur, int(EtatJeu.lire(compteur, 0)) + int(noeud["ajouter"][compteur]))
-	_afficher(tr(_donnees["nom"]), tr(noeud["texte"]), noeud.get("memorisable", ""))
+	_retenir_replique(noeud)
+	_montrer_noeud()
+
+
+## Mémoire totale : la réplique est retenue dès qu'elle est entendue.
+func _retenir_replique(noeud: Dictionary) -> void:
+	if _donnees.get("banal", false) or noeud.get("banal", false):
+		return
+	if Enquete.retenir_paroles(_id_souvenir(noeud), tr(_donnees["nom"]),
+			Passages.texte_simple(tr(noeud["texte"])), _donnees, noeud):
+		_a_retenu = true
+
+
+func _id_souvenir(noeud: Dictionary) -> String:
+	return noeud.get("souvenir", "%s:%s" % [_donnees["id"], _id_noeud])
+
+
+## Affiche le nœud actuel et ses boutons (sans rejouer ses effets).
+func _montrer_noeud() -> void:
+	var noeud := _noeud()
+	var resonnent := _passages_qui_resonnent()
+	var id_souvenir := _id_souvenir(noeud)
+	_afficher(tr(_donnees["nom"]), Passages.mettre_en_forme(tr(noeud["texte"]), resonnent, false),
+			id_souvenir if Enquete.est_connu(id_souvenir) else "")
 	_vider_boutons()
 
 	if noeud.has("choix"):
@@ -117,33 +156,44 @@ func _aller(id: String) -> void:
 	else:
 		_ajouter_bouton(tr("DLG_CONTINUER"), _aller.bind(noeud["suite"]))
 
-	if noeud.has("contredire") and not _est_ferme():
-		_ajouter_bouton(tr("DLG_CONTREDIRE"), _proposer_souvenirs)
+	if not resonnent.is_empty() and not _est_ferme():
+		_ajouter_bouton(tr("DLG_CONTREDIRE"), _choisir_passage)
 		_mefiance.text = tr("DLG_MEFIANCE") % [_niveau_mefiance(), _donnees["mefiance_max"]]
 	else:
 		_mefiance.text = ""
 
 
-## Affiche la liste des souvenirs que le joueur peut citer.
-func _proposer_souvenirs() -> void:
+## Souvenirs du héros liés à un passage de la réplique actuelle.
+func _souvenirs_lies(passage: String) -> Array:
+	return _noeud()["passages"][passage]["souvenirs"].filter(Enquete.est_connu)
+
+
+## Passages de la réplique sur lesquels le héros sait quelque chose.
+func _passages_qui_resonnent() -> Array:
+	return _noeud().get("passages", {}).keys().filter(
+			func(passage): return not _souvenirs_lies(passage).is_empty())
+
+
+## Contredire, 1re étape : les passages soulignés deviennent cliquables.
+func _choisir_passage() -> void:
+	_afficher(tr(_donnees["nom"]),
+			Passages.mettre_en_forme(tr(_noeud()["texte"]), _passages_qui_resonnent(), true), "")
+	_invite_memoire.text = tr("DLG_CHOISIR_PASSAGE")
 	_vider_boutons()
-	_texte.text = tr("DLG_CHOISIR_SOUVENIR")
-	_nom.text = ""
-	_souvenir_de_la_ligne = ""
-	_maj_invite_memoire()
-	# Liste déroulante, pour le jour où le héros aura beaucoup de souvenirs.
-	var defilement := ScrollContainer.new()
-	defilement.custom_minimum_size = Vector2(700, 150)
-	defilement.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_boutons.add_child(defilement)
+	_ajouter_bouton(tr("DLG_ANNULER"), _montrer_noeud)
+
+
+## Contredire, 2e étape : seuls les souvenirs liés au passage remontent.
+func _sur_passage_clique(passage: Variant) -> void:
+	_passage = str(passage)
+	var texte := tr(_noeud()["texte"])
+	_afficher(tr(_donnees["nom"]), Passages.mettre_en_forme(texte, [_passage], false), "")
+	_invite_memoire.text = tr("DLG_CHOISIR_SOUVENIR") % Passages.mots(texte, _passage)
+	_vider_boutons()
 	var colonne := VBoxContainer.new()
 	colonne.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	defilement.add_child(colonne)
-	if Enquete.connus.is_empty():
-		var vide := Label.new()
-		vide.text = tr("DLG_AUCUN_SOUVENIR")
-		colonne.add_child(vide)
-	for id in Enquete.connus:
+	_boutons.add_child(colonne)
+	for id in _souvenirs_lies(_passage):
 		var bouton := Button.new()
 		bouton.text = tr(Enquete.definition(id)["titre"])
 		bouton.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -153,7 +203,7 @@ func _proposer_souvenirs() -> void:
 	var annuler := Button.new()
 	annuler.text = tr("DLG_ANNULER")
 	annuler.add_theme_font_size_override("font_size", 20)
-	annuler.pressed.connect(_aller.bind(_id_noeud))
+	annuler.pressed.connect(_choisir_passage)
 	colonne.add_child(annuler)
 
 
@@ -165,10 +215,9 @@ func _citer(id: String) -> void:
 
 
 func _resoudre(id: String) -> void:
-	var contredire: Dictionary = _noeud()["contredire"]
 	# « bons » : plusieurs souvenirs peuvent faire craquer le personnage,
 	# chacun menant à sa propre réaction.
-	var bons: Dictionary = contredire.get("bons", {})
+	var bons: Dictionary = _noeud()["passages"][_passage].get("bons", {})
 	if bons.has(id):
 		_aller(bons[id])
 		return
@@ -185,7 +234,7 @@ func _resoudre(id: String) -> void:
 	var reactions: Array = _donnees["reactions_echec"]
 	_afficher(tr(_donnees["nom"]), tr(reactions[(niveau - 1) % reactions.size()]), "")
 	_vider_boutons()
-	_ajouter_bouton(tr("DLG_CONTINUER"), _aller.bind(_id_noeud))
+	_ajouter_bouton(tr("DLG_CONTINUER"), _montrer_noeud)
 	_mefiance.text = tr("DLG_MEFIANCE") % [niveau, _donnees["mefiance_max"]]
 
 
@@ -213,10 +262,10 @@ func _afficher(nom: String, texte: String, souvenir_id: String) -> void:
 func _maj_invite_memoire() -> void:
 	if _souvenir_de_la_ligne == "":
 		_invite_memoire.text = ""
-	elif Enquete.est_connu(_souvenir_de_la_ligne):
-		_invite_memoire.text = tr("DLG_PHRASE_MEMORISEE")
+	elif Enquete.est_marque(_souvenir_de_la_ligne):
+		_invite_memoire.text = tr("INVITE_MARQUE")
 	else:
-		_invite_memoire.text = tr("DLG_MEMORISER_PHRASE")
+		_invite_memoire.text = tr("INVITE_MARQUER")
 
 
 func _vider_boutons() -> void:
@@ -237,7 +286,7 @@ func _construire_interface() -> void:
 	_panneau.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
 	_panneau.offset_left = 120
 	_panneau.offset_right = -120
-	_panneau.offset_top = -330
+	_panneau.offset_top = -430
 	_panneau.offset_bottom = -30
 	var fond := StyleBoxFlat.new()
 	fond.bg_color = Color(0.08, 0.07, 0.07, 0.94)
@@ -264,8 +313,12 @@ func _construire_interface() -> void:
 	_mefiance.add_theme_color_override("font_color", Color(0.85, 0.4, 0.35))
 	entete.add_child(_mefiance)
 
-	_texte = Label.new()
-	_texte.add_theme_font_size_override("font_size", 24)
+	_texte = RichTextLabel.new()
+	_texte.bbcode_enabled = true
+	_texte.custom_minimum_size = Vector2(0, 72)  # deux lignes toujours visibles
+	_texte.meta_underlined = false
+	_texte.add_theme_font_size_override("normal_font_size", 24)
+	_texte.meta_clicked.connect(_sur_passage_clique)
 	_texte.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_texte.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	colonne.add_child(_texte)

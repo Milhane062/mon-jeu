@@ -1,62 +1,126 @@
 {
 	"id": "enquete_test",
-	"description": "Souvenirs de test pour la touche « mémoriser » et le duel verbal (inspirés du début de la province 1).",
+	"description": "Souvenirs rédigés à la main (titre et citation soignés). Tous les autres sont créés automatiquement à partir des dialogues et des documents.",
 	"souvenirs": [
 		{
 			"id": "affiche_legitime_defense",
 			"type": "document",
 			"titre": "SOUV_AFFICHE_TITRE",
 			"texte": "SOUV_AFFICHE_TEXTE",
-			"citation": "SOUV_AFFICHE_CITATION"
+			"citation": "SOUV_AFFICHE_CITATION",
+			"personnes": [
+				"commandant"
+			],
+			"lieu": "place",
+			"sujets": [
+				"meurtre"
+			]
 		},
 		{
 			"id": "avis_desertion",
 			"type": "document",
 			"titre": "SOUV_AVIS_TITRE",
 			"texte": "SOUV_AVIS_TEXTE",
-			"citation": "SOUV_AVIS_CITATION"
+			"citation": "SOUV_AVIS_CITATION",
+			"personnes": [
+				"fils"
+			],
+			"lieu": "camp",
+			"sujets": [
+				"desertions",
+				"signatures"
+			]
 		},
 		{
 			"id": "paroles_soeur_soldats",
 			"type": "paroles",
 			"titre": "SOUV_SOEUR_SOLDATS_TITRE",
 			"texte": "SOUV_SOEUR_SOLDATS_TEXTE",
-			"citation": "SOUV_SOEUR_SOLDATS_CITATION"
+			"citation": "SOUV_SOEUR_SOLDATS_CITATION",
+			"personnes": [
+				"soeur",
+				"fils"
+			],
+			"lieu": "camp",
+			"sujets": [
+				"departs"
+			]
 		},
 		{
 			"id": "paroles_soeur_ecrire",
 			"type": "paroles",
 			"titre": "SOUV_SOEUR_ECRIRE_TITRE",
 			"texte": "SOUV_SOEUR_ECRIRE_TEXTE",
-			"citation": "SOUV_SOEUR_ECRIRE_CITATION"
+			"citation": "SOUV_SOEUR_ECRIRE_CITATION",
+			"personnes": [
+				"soeur",
+				"fils"
+			],
+			"lieu": "camp",
+			"sujets": [
+				"signatures"
+			]
 		},
 		{
 			"id": "paroles_greffier_porte_est",
 			"type": "paroles",
 			"titre": "SOUV_GREFFIER_PORTE_TITRE",
 			"texte": "SOUV_GREFFIER_PORTE_TEXTE",
-			"citation": "SOUV_GREFFIER_PORTE_CITATION"
+			"citation": "SOUV_GREFFIER_PORTE_CITATION",
+			"personnes": [
+				"greffier",
+				"sergent"
+			],
+			"lieu": "bureau",
+			"sujets": [
+				"departs"
+			]
 		},
 		{
 			"id": "paroles_soeur_piste",
 			"type": "paroles",
 			"titre": "SOUV_SOEUR_PISTE_TITRE",
 			"texte": "SOUV_SOEUR_PISTE_TEXTE",
-			"citation": "SOUV_SOEUR_PISTE_CITATION"
+			"citation": "SOUV_SOEUR_PISTE_CITATION",
+			"personnes": [
+				"soeur",
+				"soldats"
+			],
+			"lieu": "camp",
+			"sujets": [
+				"departs"
+			]
 		},
 		{
 			"id": "paroles_soldats_convoi",
 			"type": "paroles",
 			"titre": "SOUV_SOLDATS_CONVOI_TITRE",
 			"texte": "SOUV_SOLDATS_CONVOI_TEXTE",
-			"citation": "SOUV_SOLDATS_CONVOI_CITATION"
+			"citation": "SOUV_SOLDATS_CONVOI_CITATION",
+			"personnes": [
+				"soldats",
+				"sergent"
+			],
+			"lieu": "grand_mur",
+			"sujets": [
+				"departs"
+			]
 		},
 		{
 			"id": "paroles_soldats_solde",
 			"type": "paroles",
 			"titre": "SOUV_SOLDATS_SOLDE_TITRE",
 			"texte": "SOUV_SOLDATS_SOLDE_TEXTE",
-			"citation": "SOUV_SOLDATS_SOLDE_CITATION"
+			"citation": "SOUV_SOLDATS_SOLDE_CITATION",
+			"personnes": [
+				"soldats",
+				"commandant"
+			],
+			"lieu": "grand_mur",
+			"sujets": [
+				"solde",
+				"effectifs"
+			]
 		}
 	]
 }

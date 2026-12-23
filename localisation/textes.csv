@@ -9,40 +9,33 @@ AIDE_SAUTER,Espace : sauter
 AIDE_CAMERA,Souris : tourner la caméra
 AIDE_SOURIS,Échap : libérer la souris (clic pour la reprendre)
 AIDE_PARLER,E : parler
-AIDE_MEMORISER,"F : mémoriser (un détail, ou une phrase pendant un dialogue)"
+AIDE_MEMORISER,"F : mémoire (examiner, lire, marquer une phrase)"
 AIDE_CARNET,Tab : ouvrir le carnet
 INVITE_PARLER,[E] Parler
-INVITE_MEMORISER,[F] Mémoriser
-INVITE_MEMORISE,Mémorisé
 HEROS_NOM_AFFICHE,Toi
 CARNET_TITRE,Carnet — Mémoire
 CARNET_ONGLET_SOUVENIRS,Souvenirs
 CARNET_ONGLET_MUR,Mur
-CARNET_AIDE,Souvenirs : clique pour lire.   Mur : glisse une fiche pour la déplacer.   Tab ou Échap : fermer.
-CARNET_VIDE,"Aucun souvenir pour l'instant. Appuie sur F devant un détail, ou pendant une phrase importante."
-CARNET_NOUVEAU_SOUVENIR,Souvenir fixé : %s
+CARNET_AIDE,"Souvenirs : clique pour lire, F pour marquer.   Mur : tes souvenirs marqués, à déplacer à la souris.   Tab ou Échap : fermer."
+CARNET_VIDE,Rien à afficher ici pour l'instant.
 TYPE_DOCUMENT,Document
 TYPE_PAROLES,Paroles
 DLG_CONTINUER,Continuer
 DLG_TERMINER,Terminer
-DLG_CONTREDIRE,Contredire (citer un souvenir)
+DLG_CONTREDIRE,Contredire
 DLG_ANNULER,Annuler
-DLG_CHOISIR_SOUVENIR,Quel souvenir opposer à ce mensonge ?
-DLG_AUCUN_SOUVENIR,Tu n'as aucun souvenir à citer.
 DLG_MEFIANCE,Méfiance : %d / %d
-DLG_MEMORISER_PHRASE,[F] Mémoriser cette phrase
-DLG_PHRASE_MEMORISEE,Phrase mémorisée.
 SOUV_AFFICHE_TITRE,L'affiche de la place
 SOUV_AFFICHE_TEXTE,"« Hier, un agresseur a attaqué un officier de la garnison, qui s'est défendu. Tout trouble à l'ordre sera puni de la même manière. »"
-SOUV_AFFICHE_CITATION,L'affiche de la place dit que le commandant « s'est défendu ». J'y étais : cet homme n'avait rien dans les mains.
+SOUV_AFFICHE_CITATION,"L'affiche de la place dit que l'officier « s'est défendu ». Je l'ai lue, mot pour mot."
 SOUV_AVIS_TITRE,L'avis de désertion
-SOUV_AVIS_TEXTE,"Affiché à l'entrée du camp. Une signature soignée, des lettres bien formées : le « déserteur » reconnaît avoir quitté l'armée de son plein gré."
-SOUV_AVIS_CITATION,"J'ai lu l'avis affiché au camp. Une belle signature, bien appliquée."
+SOUV_AVIS_TEXTE,"Affiché à l'entrée du camp : « Cet homme s'est engagé de son plein gré et a signé. Il a depuis déserté. » En bas, une signature soignée, aux lettres bien formées."
+SOUV_AVIS_CITATION,"J'ai lu l'avis affiché au camp. Engagé, puis déserteur. Une belle signature, bien appliquée."
 SOUV_SOEUR_SOLDATS_TITRE,La sœur : « parti avec des soldats »
 SOUV_SOEUR_SOLDATS_TEXTE,« Il est parti un soir avec des soldats. Il ne voulait pas y aller. »
 SOUV_SOEUR_SOLDATS_CITATION,"Partis seuls ? Sa mère l'a vu partir un soir, mot pour mot, « avec des soldats ». Il ne voulait pas y aller."
 SOUV_SOEUR_ECRIRE_TITRE,La sœur : « il ne sait pas écrire »
-SOUV_SOEUR_ECRIRE_TEXTE,« Et ils prétendent qu'il a signé un papier ? Il ne sait même pas écrire son nom. »
+SOUV_SOEUR_ECRIRE_TEXTE,« Et ils prétendent qu'il a signé son engagement ? Il ne sait même pas écrire son nom. »
 SOUV_SOEUR_ECRIRE_CITATION,"Curieux. Sa mère m'a dit, mot pour mot : « Il ne sait même pas écrire son nom. »"
 SOUV_GREFFIER_PORTE_TITRE,Le greffier : « la porte Est »
 SOUV_GREFFIER_PORTE_TEXTE,"« C'est le sergent recruteur qui les emmène. La nuit, par la porte Est. »"
@@ -52,25 +45,25 @@ PNJ_GREFFIER_NOM,Le greffier
 DLG_SOEUR_ACCUEIL,Vous n'êtes pas d'ici. Qu'est-ce que vous voulez ?
 DLG_SOEUR_CHOIX_COMPRENDRE,J'aimerais comprendre ce qui se passe au camp.
 DLG_SOEUR_CHOIX_RIEN,Rien. Excusez-moi.
-DLG_SOEUR_FILS,"Mon fils a disparu. On dit qu'il a déserté, comme les autres."
+DLG_SOEUR_FILS,"Mon fils a disparu. On dit qu'il {engagement:s'est engagé}, puis qu'il {desertion:a déserté}, comme les autres."
 DLG_SOEUR_SOLDATS,Il est parti un soir avec des soldats. Il ne voulait pas y aller.
-DLG_SOEUR_ECRIRE,Et ils prétendent qu'il a signé un papier ? Il ne sait même pas écrire son nom.
+DLG_SOEUR_ECRIRE,Et ils prétendent qu'il {signature:a signé} son engagement ? Il ne sait même pas écrire son nom.
 DLG_SOEUR_FIN,Si vous apprenez quelque chose… venez me le dire.
 DLG_SOEUR_PARTIR,Alors laissez-moi.
-DLG_SOEUR_ECHEC,Je ne comprends pas ce que vous voulez dire.
-DLG_GREFFIER_ACCUEIL,Le bureau est fermé aux civils. Qu'est-ce que vous voulez ?
-DLG_GREFFIER_CHOIX_REFUGIE,Je viens au sujet d'un réfugié disparu.
-DLG_GREFFIER_CHOIX_RIEN,"Rien, je me suis trompé de porte."
+DLG_SOEUR_ECHEC,"Alors vous me croyez menteuse, moi ?"
+DLG_GREFFIER_ACCUEIL,"Ah, vous voilà. Il reste des ordres à recopier avant ce soir. Vous vouliez quelque chose ?"
+DLG_GREFFIER_CHOIX_REFUGIE,Une réfugiée demande des nouvelles de son fils.
+DLG_GREFFIER_CHOIX_RIEN,Rien. Je retourne à mes copies.
 DLG_GREFFIER_CHOIX_CROIRE,Très bien. Merci.
-DLG_GREFFIER_MENSONGE1,"Le fils de la réfugiée ? Il a déserté. Il a signé son avis lui-même, tout est en règle."
-DLG_GREFFIER_AVEU1,"Je… D'accord. C'est moi qui écris les avis. Ils ne savent pas écrire, il faut bien que quelqu'un les rédige."
-DLG_GREFFIER_MENSONGE2,"Mais ils ont déserté, je vous le jure. Ils partent seuls, en pleine nuit."
+DLG_GREFFIER_MENSONGE1,"Son fils ? {avis:Son avis est affiché} au camp. Il {signature:a signé son engagement lui-même}, puis il {desertion:a déserté}. Tout est en règle."
+DLG_GREFFIER_AVEU1,"Je… D'accord. C'est moi qui signe pour eux. Ils ne savent pas écrire, il faut bien que quelqu'un le fasse."
+DLG_GREFFIER_MENSONGE2,"Mais {force:personne ne les force}, je vous le jure. Ils {seuls:partent seuls}, {nuit:à la nuit tombée}."
 DLG_GREFFIER_AVEU2,"…Ce n'est pas moi qui les emmène. C'est le sergent recruteur. La nuit, par la porte Est."
-DLG_GREFFIER_AVEU3,"Au camp, ils meurent de faim. À l'armée, au moins, ils mangent. Maintenant partez, je vous en prie."
+DLG_GREFFIER_AVEU3,"Au camp, ils meurent de faim. À l'armée, au moins, ils mangent. Maintenant laissez-moi, je vous en prie."
 DLG_GREFFIER_ECHEC_1,Et alors ? Ça ne prouve rien.
 DLG_GREFFIER_ECHEC_2,Vous me faites perdre mon temps. Encore un mot de travers et j'appelle la garde.
-DLG_GREFFIER_FERME,"Je n'ai plus rien à vous dire. Sortez, ou j'appelle la garde."
-DLG_GREFFIER_PARTIR,Bonne journée.
+DLG_GREFFIER_FERME,"Je n'ai plus rien à vous dire. Retournez à vos copies, et ne me parlez plus de ça. Ni de rien d'autre."
+DLG_GREFFIER_PARTIR,"Bien. Au travail, alors."
 AIDE_ACCROUPIR,C : s'accroupir / se relever
 DLG_SOEUR_AIDE,"Le greffier n'ose plus me regarder en face, depuis ce matin. C'est vous, n'est-ce pas ? Merci. Personne n'avait jamais osé."
 DLG_SOEUR_PISTE,"Écoutez. Les hommes du sergent boivent derrière le grand mur, la nuit, après la relève. Ils parlent trop quand ils ont bu. Vous pourrez peut-être y récolter des informations."
@@ -80,35 +73,34 @@ SOUV_SOEUR_PISTE_TITRE,La sœur : « derrière le grand mur »
 SOUV_SOEUR_PISTE_TEXTE,"« Les hommes du sergent boivent derrière le grand mur, la nuit, après la relève. Ils parlent trop quand ils ont bu. »"
 SOUV_SOEUR_PISTE_CITATION,"On m'a dit que les hommes du sergent boivent derrière le grand mur, la nuit, après la relève."
 ECOUTE_SOLDATS_1,Encore un convoi demain soir. Le sergent veut six hommes de plus.
-ECOUTE_SOLDATS_2,Six réfugiés ? Ils ne tiendront pas une semaine au front. Ils ne savent même pas charger un mousquet.
+ECOUTE_SOLDATS_2,Six réfugiés ? Ils ne tiendront pas une semaine au front. Ils ne savent même pas tenir une pique.
 ECOUTE_SOLDATS_3,"Tant que le registre est plein, le commandant s'en moque. Il touche leur solde, pas eux."
 ECOUTE_SOLDATS_4,"Tais-toi donc. Si l'inspecteur entendait ça, on finirait au front avec eux."
 ECOUTE_SOLDATS_REPERE,"Qu'est-ce que tu regardes, toi ? Dégage d'ici."
 SOUV_SOLDATS_CONVOI_TITRE,Les soldats : « un convoi demain soir »
 SOUV_SOLDATS_CONVOI_TEXTE,« Encore un convoi demain soir. Le sergent veut six hommes de plus. »
-SOUV_SOLDATS_CONVOI_CITATION,"Vos propres soldats le disent : un convoi part demain soir, et le sergent veut six hommes de plus."
+SOUV_SOLDATS_CONVOI_CITATION,"Les soldats eux-mêmes le disent : un convoi part demain soir, et le sergent veut six hommes de plus."
 SOUV_SOLDATS_SOLDE_TITRE,Les soldats : « il touche leur solde »
 SOUV_SOLDATS_SOLDE_TEXTE,"« Tant que le registre est plein, le commandant s'en moque. Il touche leur solde, pas eux. »"
-SOUV_SOLDATS_SOLDE_CITATION,"Vos soldats le savent tous : tant que le registre est plein, le commandant touche la solde des réfugiés."
+SOUV_SOLDATS_SOLDE_CITATION,"Les soldats le savent : tant que le registre est plein, le commandant touche la solde."
 PNJ_SOLDAT_1_NOM,Soldat ivre
 PNJ_SOLDAT_2_NOM,Soldat inquiet
 AIDE_MOMENT,"T (test) : passer au moment suivant (jour, soir, nuit)"
-INVITE_LIRE,[E] Lire
-DOC_AIDE,Survole une ligne et appuie sur F pour la mémoriser.   E ou Échap : reposer le document.
-DOC_LIGNE_TITRE,%s (ligne %d)
+INVITE_LIRE,[F] Lire
+DOC_AIDE,F : marquer la ligne sous la souris.   E ou Échap : reposer.
 DOC_CITATION,"Pourtant, c'est écrit noir sur blanc dans le %s : « %s »"
 DOC_REGISTRE_TITRE,Registre de la garnison
 DOC_REGISTRE_L1,Première compagnie : 52 hommes. Effectif complet.
 DOC_REGISTRE_L2,Deuxième compagnie : 50 hommes. Deux malades à l'infirmerie.
 DOC_REGISTRE_L3,Compagnie du sergent recruteur : 48 hommes. Effectif complet.
-DOC_REGISTRE_L4,"Nouvelles recrues ce mois-ci : 6, toutes venues du camp de réfugiés."
+DOC_REGISTRE_L4,Morts au front ce mois-ci : aucun.
 DOC_REGISTRE_L5,Déserteurs ce mois-ci : aucun.
 DOC_REGISTRE_L6,"Chevaux : 31. Un abattu, jambe brisée."
 DOC_REGISTRE_L7,"Poudre : 12 barils reçus, 4 utilisés à l'exercice."
 DOC_REGISTRE_L8,Rations reçues : 900. Rations distribuées : 900.
 DOC_REGISTRE_L9,"Solde versée le premier du mois, signée par le commandant."
 DOC_REGISTRE_L10,Visite de l'inspecteur prévue avant la fin du mois.
-DLG_GREFFIER_AVEU1_REGISTRE,"…Le registre. Évidemment. Non, ils n'ont pas déserté : ils sont inscrits comme recrues. Les avis de désertion, c'est moi qui les écris, pour que les familles se taisent."
+DLG_GREFFIER_AVEU1_REGISTRE,"…Le registre. Évidemment. Non, personne n'a déserté. Les avis, c'est moi qui les écris, pour que les familles se taisent."
 PNJ_GARDE_NOM,Le garde
 DLG_GARDE_PRIS,"Hé ! Toi, le scribe. Qu'est-ce que tu fais là ? Personne n'entre chez le commandant."
 DLG_GARDE_EXCUSE_PLI,On m'a demandé de déposer un pli au commandant.
@@ -124,7 +116,7 @@ DOC_LETTRE_TITRE,Lettre au commandant
 DOC_LETTRE_L1,"Commandant,"
 DOC_LETTRE_L2,Les fournitures de grain arriveront au port avant la fin du mois.
 DOC_LETTRE_L3,L'inspecteur passera chez vous ; veillez à ce que vos registres soient en ordre.
-DOC_LETTRE_L4,Votre part sur les soldes des nouvelles recrues vous sera remise comme convenu.
+DOC_LETTRE_L4,Votre part sur les soldes vous sera remise comme convenu.
 DOC_LETTRE_L5,Les chevaux demandés ne pourront être livrés qu'au printemps.
 DOC_LETTRE_L6,Brûlez cette lettre après lecture.
 DOC_LETTRE_L7,Votre ami dévoué.
@@ -138,3 +130,42 @@ DLG_GARDE_REPONSE_GREFFIER_3,J'ai demandé au greffier. Il ne t'a jamais envoyé
 DLG_GARDE_REPONSE_PERDU_3,"Perdu… Tu te perds toujours du côté du bureau du commandant. Étrange, non ?"
 INVITE_NE_PARLE_PLUS,Ne veut plus te parler
 DLG_GREFFIER_APRES_AVEU,"Je vous ai tout dit. Laissez-moi, je vous en prie… Et ne répétez à personne que ça vient de moi."
+INVITE_EXAMINER,[F] Examiner
+INVITE_MARQUER,[F] Marquer
+INVITE_MARQUE,Marqué ([F] pour retirer)
+CARNET_RETENU,Retenu : %s
+CARNET_PAR_PERSONNES,Par personne
+CARNET_PAR_LIEUX,Par lieu
+CARNET_PAR_SUJETS,Par sujet
+CARNET_MARQUES,Marqués
+CARNET_MARQUER,Marquer (F)
+CARNET_RETIRER_MARQUE,Retirer la marque (F)
+CARNET_MUR_VIDE,Le mur affiche les souvenirs que tu marques avec F.
+SOUV_AUTO_TITRE,%s : « %s »
+SOUV_PAROLES_CITATION,Je me souviens des mots exacts : « %s »
+DLG_CHOISIR_PASSAGE,Clique sur le passage que tu crois faux.
+DLG_CHOISIR_SOUVENIR,« %s » : quel souvenir y opposer ?
+DOC_LECTURE,Tu lis… %d / %d
+DOC_RETENU,Tout est retenu.
+PERS_SOEUR,La sœur du réfugié
+PERS_FILS,Le fils disparu
+PERS_GREFFIER,Le greffier
+PERS_COMMANDANT,Le commandant
+PERS_SERGENT,Le sergent recruteur
+PERS_SOLDATS,Les soldats
+PERS_INSPECTEUR,L'inspecteur
+LIEU_CAMP,Le camp de réfugiés
+LIEU_PLACE,La place
+LIEU_BUREAU,Le bureau du greffier
+LIEU_GRAND_MUR,Derrière le grand mur
+LIEU_QUARTIERS,Les quartiers du commandant
+SUJET_DESERTIONS,Les désertions
+SUJET_SIGNATURES,Les signatures
+SUJET_EFFECTIFS,Les effectifs
+SUJET_SOLDE,La solde
+SUJET_VIVRES,Les vivres
+SUJET_DEPARTS,Les départs de nuit
+SUJET_MEURTRE,Le meurtre sur la place
+SUJET_DIVERS,Divers
+DLG_SOEUR_FILS_REGISTRE,Aucun déserteur ? Dans leur propre registre ? Alors… où est mon fils ?
+DLG_SOEUR_FERME,"Vous êtes avec eux, c'est ça ? Allez-vous-en. Ne revenez plus me voir."

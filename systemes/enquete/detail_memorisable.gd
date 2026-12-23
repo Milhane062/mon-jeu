@@ -1,7 +1,7 @@
 extends Area3D
-## Un détail du décor que le héros peut fixer dans sa mémoire (touche F) :
-## une affiche, un document, une trace… Rien n'est ramassé : l'objet reste
-## en place (un espion ne laisse pas de trace).
+## Un détail du décor que le héros peut examiner (touche F) : une affiche, une
+## trace… Il s'affiche en grand et il est aussitôt retenu. Rien n'est ramassé :
+## l'objet reste en place (un espion ne laisse pas de trace).
 
 ## Identifiant du souvenir (tel qu'écrit dans le fichier de l'enquête).
 @export var souvenir_id: String = ""
@@ -13,29 +13,28 @@ var _joueur_proche := false
 
 func _ready() -> void:
 	_invite.visible = false
-	body_entered.connect(_sur_entree)
-	body_exited.connect(_sur_sortie)
+	_invite.text = tr("INVITE_EXAMINER")
+	body_entered.connect(func(corps): _changer_proximite(corps, true))
+	body_exited.connect(func(corps): _changer_proximite(corps, false))
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _joueur_proche and event.is_action_pressed("memoriser"):
-		Enquete.ajouter_souvenir(souvenir_id)
-		_maj_invite()
+	if _joueur_proche and event.is_action_pressed("memoriser") \
+			and not LecteurDocument.est_actif() and not BoiteDialogue.est_actif():
 		get_viewport().set_input_as_handled()
+		var def := Enquete.definition(souvenir_id)
+		LecteurDocument.ouvrir_page({
+			"id": souvenir_id, "titre": def["titre"],
+			"lignes": [{ "id": souvenir_id, "texte": def["texte"] }],
+		})
 
 
-func _maj_invite() -> void:
-	_invite.text = tr("INVITE_MEMORISE") if Enquete.est_connu(souvenir_id) else tr("INVITE_MEMORISER")
+func _process(_delta: float) -> void:
+	# Pas d'invite par-dessus un dialogue ou une lecture.
+	_invite.visible = _joueur_proche and not BoiteDialogue.est_actif() \
+			and not LecteurDocument.est_actif()
 
 
-func _sur_entree(corps: Node3D) -> void:
+func _changer_proximite(corps: Node3D, proche: bool) -> void:
 	if corps.is_in_group("joueur"):
-		_joueur_proche = true
-		_maj_invite()
-		_invite.visible = true
-
-
-func _sur_sortie(corps: Node3D) -> void:
-	if corps.is_in_group("joueur"):
-		_joueur_proche = false
-		_invite.visible = false
+		_joueur_proche = proche

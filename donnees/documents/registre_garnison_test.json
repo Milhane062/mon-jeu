@@ -2,15 +2,79 @@
 	"id": "registre_garnison",
 	"titre": "DOC_REGISTRE_TITRE",
 	"lignes": [
-		{ "texte": "DOC_REGISTRE_L1" },
-		{ "texte": "DOC_REGISTRE_L2" },
-		{ "texte": "DOC_REGISTRE_L3" },
-		{ "texte": "DOC_REGISTRE_L4" },
-		{ "texte": "DOC_REGISTRE_L5", "id": "registre_aucun_deserteur" },
-		{ "texte": "DOC_REGISTRE_L6" },
-		{ "texte": "DOC_REGISTRE_L7" },
-		{ "texte": "DOC_REGISTRE_L8" },
-		{ "texte": "DOC_REGISTRE_L9" },
-		{ "texte": "DOC_REGISTRE_L10" }
-	]
+		{
+			"texte": "DOC_REGISTRE_L1",
+			"sujets": [
+				"effectifs"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L2",
+			"sujets": [
+				"effectifs"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L3",
+			"sujets": [
+				"effectifs"
+			],
+			"id": "registre_effectif_sergent",
+			"personnes": [
+				"sergent"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L4",
+			"sujets": [
+				"effectifs"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L5",
+			"id": "registre_aucun_deserteur",
+			"sujets": [
+				"effectifs",
+				"desertions"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L6",
+			"sujets": [
+				"divers"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L7",
+			"sujets": [
+				"divers"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L8",
+			"sujets": [
+				"vivres"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L9",
+			"sujets": [
+				"solde"
+			],
+			"personnes": [
+				"commandant"
+			]
+		},
+		{
+			"texte": "DOC_REGISTRE_L10",
+			"sujets": [
+				"effectifs"
+			],
+			"personnes": [
+				"inspecteur"
+			]
+		}
+	],
+	"personnes": [],
+	"lieu": "bureau"
 }

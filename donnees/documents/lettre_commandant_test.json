@@ -2,12 +2,56 @@
 	"id": "lettre_commandant",
 	"titre": "DOC_LETTRE_TITRE",
 	"lignes": [
-		{ "texte": "DOC_LETTRE_L1" },
-		{ "texte": "DOC_LETTRE_L2" },
-		{ "texte": "DOC_LETTRE_L3" },
-		{ "texte": "DOC_LETTRE_L4", "id": "lettre_part_soldes" },
-		{ "texte": "DOC_LETTRE_L5" },
-		{ "texte": "DOC_LETTRE_L6" },
-		{ "texte": "DOC_LETTRE_L7" }
-	]
+		{
+			"texte": "DOC_LETTRE_L1",
+			"sujets": [
+				"divers"
+			]
+		},
+		{
+			"texte": "DOC_LETTRE_L2",
+			"sujets": [
+				"vivres"
+			]
+		},
+		{
+			"texte": "DOC_LETTRE_L3",
+			"sujets": [
+				"effectifs"
+			],
+			"personnes": [
+				"commandant",
+				"inspecteur"
+			]
+		},
+		{
+			"texte": "DOC_LETTRE_L4",
+			"id": "lettre_part_soldes",
+			"sujets": [
+				"solde"
+			]
+		},
+		{
+			"texte": "DOC_LETTRE_L5",
+			"sujets": [
+				"divers"
+			]
+		},
+		{
+			"texte": "DOC_LETTRE_L6",
+			"sujets": [
+				"divers"
+			]
+		},
+		{
+			"texte": "DOC_LETTRE_L7",
+			"sujets": [
+				"divers"
+			]
+		}
+	],
+	"personnes": [
+		"commandant"
+	],
+	"lieu": "quartiers"
 }

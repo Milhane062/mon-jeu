@@ -6,8 +6,8 @@ extends Node3D
 ##   n'entend rien).
 ## - Dans la zone d'écoute, **sans être vu** : les répliques s'affichent en
 ##   sous-titres en bas de l'écran (avec le nom de celui qui parle, et un
-##   petit « … » au-dessus de lui). Une réplique importante peut être
-##   mémorisée avec F.
+##   petit « … » au-dessus de lui). Tout ce qui est entendu est retenu ;
+##   F marque la réplique affichée.
 ## - La conversation n'a lieu qu'à certains moments de la journée
 ##   (`moments`), sinon les personnages ne sont pas là.
 ## - **Repéré** (trop près, ou visible dans leur champ de vision) : ils se
@@ -112,15 +112,17 @@ func _process(delta: float) -> void:
 	_bulle.position = _personnages[qui].position + Vector3(0, 2.2, 0)
 	_bulle.font_size = 70
 	_afficher(tr(_donnees["noms"][qui]), tr(replique["texte"]))
-	_souvenir_affiche = replique.get("memorisable", "")
-	if _souvenir_affiche != "":
-		_invite.text = tr("INVITE_MEMORISE") if Enquete.est_connu(_souvenir_affiche) else tr("INVITE_MEMORISER")
-		_invite.visible = true
+	_souvenir_affiche = replique.get("souvenir", "%s:%d" % [_donnees["id"], _index])
+	if not Enquete.est_connu(_souvenir_affiche):
+		Enquete.retenir_paroles(_souvenir_affiche, tr(_donnees["noms"][qui]),
+				tr(replique["texte"]), _donnees, replique)
+	_invite.text = tr("INVITE_MARQUE") if Enquete.est_marque(_souvenir_affiche) else tr("INVITE_MARQUER")
+	_invite.visible = true
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _souvenir_affiche != "" and event.is_action_pressed("memoriser"):
-		Enquete.ajouter_souvenir(_souvenir_affiche)
+		Enquete.basculer_marque(_souvenir_affiche)
 		get_viewport().set_input_as_handled()
 
 

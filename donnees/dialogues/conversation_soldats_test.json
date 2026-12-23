@@ -8,21 +8,35 @@
 		{
 			"qui": 0,
 			"texte": "ECOUTE_SOLDATS_1",
-			"memorisable": "paroles_soldats_convoi"
+			"souvenir": "paroles_soldats_convoi"
 		},
 		{
 			"qui": 1,
-			"texte": "ECOUTE_SOLDATS_2"
+			"texte": "ECOUTE_SOLDATS_2",
+			"sujets": [
+				"departs"
+			]
 		},
 		{
 			"qui": 0,
 			"texte": "ECOUTE_SOLDATS_3",
-			"memorisable": "paroles_soldats_solde"
+			"souvenir": "paroles_soldats_solde"
 		},
 		{
 			"qui": 1,
-			"texte": "ECOUTE_SOLDATS_4"
+			"texte": "ECOUTE_SOLDATS_4",
+			"sujets": [
+				"effectifs"
+			],
+			"personnes": [
+				"soldats",
+				"inspecteur"
+			]
 		}
 	],
-	"reaction_repere": "ECOUTE_SOLDATS_REPERE"
+	"reaction_repere": "ECOUTE_SOLDATS_REPERE",
+	"personnes": [
+		"soldats"
+	],
+	"lieu": "grand_mur"
 }

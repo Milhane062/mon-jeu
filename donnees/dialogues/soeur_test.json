@@ -12,7 +12,7 @@
 			"noeud": "aide"
 		}
 	],
-	"ferme": "fin",
+	"ferme": "ferme",
 	"mefiance_max": 2,
 	"reactions_echec": [
 		"DLG_SOEUR_ECHEC"
@@ -29,47 +29,99 @@
 					"texte": "DLG_SOEUR_CHOIX_RIEN",
 					"vers": "partir"
 				}
-			]
+			],
+			"banal": true
 		},
 		"fils": {
 			"texte": "DLG_SOEUR_FILS",
-			"suite": "soldats"
+			"suite": "soldats",
+			"sujets": [
+				"desertions"
+			],
+			"passages": {
+				"engagement": {
+					"souvenirs": [
+						"avis_desertion",
+						"registre_aucun_deserteur"
+					]
+				},
+				"desertion": {
+					"souvenirs": [
+						"avis_desertion",
+						"registre_aucun_deserteur"
+					],
+					"bons": {
+						"registre_aucun_deserteur": "fils_registre"
+					}
+				}
+			},
+			"personnes": [
+				"soeur",
+				"fils"
+			]
 		},
 		"soldats": {
 			"texte": "DLG_SOEUR_SOLDATS",
-			"memorisable": "paroles_soeur_soldats",
-			"suite": "ecrire"
+			"suite": "ecrire",
+			"souvenir": "paroles_soeur_soldats"
 		},
 		"ecrire": {
 			"texte": "DLG_SOEUR_ECRIRE",
-			"memorisable": "paroles_soeur_ecrire",
-			"suite": "fin"
+			"suite": "fin",
+			"souvenir": "paroles_soeur_ecrire",
+			"passages": {
+				"signature": {
+					"souvenirs": [
+						"avis_desertion",
+						"affiche_legitime_defense"
+					]
+				}
+			}
 		},
 		"fin": {
 			"texte": "DLG_SOEUR_FIN",
-			"fin": true
+			"fin": true,
+			"banal": true
 		},
 		"partir": {
 			"texte": "DLG_SOEUR_PARTIR",
-			"fin": true
+			"fin": true,
+			"banal": true
 		},
 		"aide": {
 			"texte": "DLG_SOEUR_AIDE",
-			"suite": "piste"
+			"suite": "piste",
+			"banal": true
 		},
 		"piste": {
 			"texte": "DLG_SOEUR_PISTE",
-			"memorisable": "paroles_soeur_piste",
 			"drapeau": "soeur_a_donne_piste",
-			"suite": "piste_fin"
+			"suite": "piste_fin",
+			"souvenir": "paroles_soeur_piste"
 		},
 		"piste_fin": {
 			"texte": "DLG_SOEUR_PISTE_FIN",
-			"fin": true
+			"fin": true,
+			"banal": true
 		},
 		"rappel": {
 			"texte": "DLG_SOEUR_RAPPEL",
+			"fin": true,
+			"banal": true
+		},
+		"fils_registre": {
+			"texte": "DLG_SOEUR_FILS_REGISTRE",
+			"banal": true,
+			"suite": "soldats"
+		},
+		"ferme": {
+			"texte": "DLG_SOEUR_FERME",
+			"banal": true,
 			"fin": true
 		}
-	}
+	},
+	"personnes": [
+		"soeur"
+	],
+	"lieu": "camp"
 }

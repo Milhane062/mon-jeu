@@ -43,9 +43,9 @@
 
 ### Acte 1 — L'arrivée et le meurtre (tutoriel)
 - Le héros entre en ville sous sa fausse identité et commence à observer (mission de renseignement).
-- Il assiste au meurtre. Plus tard, il **rejoue son souvenir** (tutoriel de la mémoire parfaite) et remarque : les mains vides du réfugié, le papier qu'il tenait, le jeune soldat qui détourne les yeux.
+- Il assiste au meurtre. Plus tard, il **rejoue son souvenir** (tutoriel de la mémoire parfaite) et remarque : le réfugié n'avait **pas d'arme** (juste un papier dans la main), le jeune soldat qui détourne les yeux.
 - Le lendemain : l'affiche « légitime défense ».
-- **Déduction 1 :** souvenir (mains vides) + affiche → *la version officielle est un mensonge*. Le héros comprend que le commandant a quelque chose à cacher.
+- **Déduction 1 :** souvenir (pas d'arme) + affiche → *la version officielle est un mensonge*. Le héros comprend que le commandant a quelque chose à cacher.
 
 ### Acte 2 — Tirer les fils
 - **La sœur** (au camp) : récupère le papier (une liste de jeunes hommes « déserteurs », dont son fils) ; parle des rations qui diminuent.
@@ -64,7 +64,7 @@
 
 ## 5. Les contradictions (ce que le joueur doit relier)
 
-- **C1 :** affiche « légitime défense » ↔ souvenir des mains vides.
+- **C1 :** affiche « légitime défense » ↔ souvenir : le réfugié n'avait pas d'arme.
 - **C2 :** avis de désertion signés ↔ « mon fils ne sait pas écrire ».
 - **C3 :** auberge bien approvisionnée ↔ camp affamé.
 - **C4 :** effectifs complets dans le registre ↔ liste des disparus / jeune soldat réfugié.
@@ -101,7 +101,7 @@ Le scénario pose la situation ; **le joueur choisit** ; les conséquences sont 
 
 ```mermaid
 graph LR
-  MEURTRE[Meurtre du réfugié] --> SOUV[Souvenir : mains vides, papier, soldat qui détourne les yeux]
+  MEURTRE[Meurtre du réfugié] --> SOUV[Souvenir : pas d'arme, un papier, soldat qui détourne les yeux]
   MEURTRE --> AFF[Affiche : légitime défense]
   SOUV -. C1 contredit .- AFF
   SOUV --> SOEUR[Sœur de la victime]
@@ -138,3 +138,12 @@ graph LR
 
 - **Le don (version définitive)** : mémoire totale automatique, mots qui « résonnent » en dialogue, contradiction en désignant le passage faux (2 à 4 souvenirs liés, dont des leurres). Détails dans `JOURNAL.md`.
 - **Le final** : assassinat discret du commandant ; combat seulement si le héros est surpris ; si des témoins arrivent, on continue avec les conséquences ; deux issues, « propre » ou « grillé ». Détails dans `JOURNAL.md`.
+
+## Décisions du 2026-12-23 (suite) : corrections de cohérence
+
+- **Les faux avis** : ils disent que le réfugié **s'est engagé de son plein gré, a signé, puis a déserté** (un réfugié ne pouvait pas déserter une armée où il n'était jamais entré). C2 devient : engagement signé ↔ « mon fils ne sait pas écrire ». Autre preuve : le registre n'indique **aucun déserteur**.
+- **Le registre** ne parle jamais de recrues du camp (les réfugiés y figurent sous le nom des morts). Il affiche « Morts au front : aucun », ce qui est faux.
+- **Le commandant meurt forcément** : remplace le choix 2 de la section 7 (plus de « laisser vivre » ni de chantage). Le choix porte sur la manière de le tuer et sur ce qu'on transmet au roi.
+- **Le greffier connaît le héros** : c'est son scribe, il le traite comme tel.
+- **Mousquets** : réservés aux officiers et à l'élite ; les simples soldats ont la pique.
+- **À prévoir** : si le greffier (ou un autre témoin) se ferme pour de bon, ses informations doivent pouvoir s'obtenir ailleurs.

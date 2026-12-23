@@ -1,6 +1,6 @@
 extends Area3D
 ## Un document posé dans le décor (registre, lettre…) que le héros peut lire
-## avec E. La lecture s'ouvre en grand ; on y mémorise des lignes avec F.
+## avec F. La lecture s'ouvre en grand et il en retient toutes les lignes.
 
 ## Fichier JSON du document (donnees/documents/).
 @export_file("*.json") var fichier_document: String = ""
@@ -18,7 +18,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _joueur_proche and event.is_action_pressed("interagir") \
+	if _joueur_proche and event.is_action_pressed("memoriser") \
 			and not LecteurDocument.est_actif() and not BoiteDialogue.est_actif():
 		get_viewport().set_input_as_handled()
 		# Dans une zone interdite, le temps ne s'arrête pas pendant la lecture.
