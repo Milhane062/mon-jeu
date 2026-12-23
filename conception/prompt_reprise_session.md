@@ -58,5 +58,7 @@ Bonjour. On reprend mon projet de jeu vidéo. Avant toute chose :
 
 ## Ce que j'attends de cette session
 
-(À compléter par moi : par exemple « on reprend la discussion sur le don »,
-ou « on code le combat minimal ».)
+(À compléter par moi. Exemple pour la suite immédiate : « On code le nouveau
+don validé le 2026-12-23 (mémoire totale, mots qui résonnent, contredire en
+désignant le passage faux), voir la "Prochaine étape" dans JOURNAL.md.
+Présente-moi d'abord ton plan en quelques lignes. »)

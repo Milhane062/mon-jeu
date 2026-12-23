@@ -133,3 +133,8 @@ graph LR
 - Le héros se fait passer pour un **scribe** au service de l'administration militaire de la garnison. Il recopie les ordres, tient les registres et les comptes, rédige avis et laissez-passer, et travaille sous les ordres du greffier.
 - Personne ne sait qu'il sait se battre, à part ses éventuels alliés. Son but est de tuer le commandant **discrètement** : un combat devant témoins grillerait sa couverture.
 - Dans les provinces suivantes, il pourra changer de rôle.
+
+## Décisions du 2026-12-23
+
+- **Le don (version définitive)** : mémoire totale automatique, mots qui « résonnent » en dialogue, contradiction en désignant le passage faux (2 à 4 souvenirs liés, dont des leurres). Détails dans `JOURNAL.md`.
+- **Le final** : assassinat discret du commandant ; combat seulement si le héros est surpris ; si des témoins arrivent, on continue avec les conséquences ; deux issues, « propre » ou « grillé ». Détails dans `JOURNAL.md`.
