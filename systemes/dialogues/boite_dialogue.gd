@@ -59,18 +59,14 @@ func ouvrir(chemin: String) -> void:
 ## aidée), sinon le début normal.
 func _noeud_de_depart() -> String:
 	if _est_ferme():
-		# Règle commune à tous les personnages : une fois fermé, il t'envoie
-		# balader une dernière fois si tu reviens, puis il ne te parle plus.
-		EtatJeu.ecrire(_cle("muet"), true)
-		return _donnees.get("ferme_retour", _donnees["ferme"])
+		return _donnees["ferme"]
 	for condition in _donnees.get("debuts_conditionnels", []):
 		if EtatJeu.lire(condition["si"], false):
 			return condition["noeud"]
 	return _donnees["debut"]
 
 
-## Vrai si ce personnage refuse désormais de parler au héros.
-## (Il s'est fermé, puis t'a envoyé balader une dernière fois.)
+## Vrai si ce personnage refuse désormais de parler au héros (il s'est fermé).
 static func est_muet(id_dialogue: String) -> bool:
 	return EtatJeu.lire("muet:%s" % id_dialogue, false)
 
@@ -180,7 +176,10 @@ func _resoudre(id: String) -> void:
 	var niveau := _niveau_mefiance() + 1
 	EtatJeu.ecrire(_cle("mefiance"), niveau)
 	if niveau >= int(_donnees["mefiance_max"]):
+		# Règle commune à tous les personnages : méfiance au maximum, il
+		# t'envoie balader, et on ne peut plus jamais lui parler.
 		EtatJeu.ecrire(_cle("ferme"), true)
+		EtatJeu.ecrire(_cle("muet"), true)
 		_aller(_donnees["ferme"])
 		return
 	var reactions: Array = _donnees["reactions_echec"]

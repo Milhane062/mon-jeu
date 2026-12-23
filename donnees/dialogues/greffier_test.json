@@ -9,7 +9,6 @@
 		}
 	],
 	"ferme": "ferme",
-	"ferme_retour": "ferme_retour",
 	"mefiance_max": 2,
 	"reactions_echec": [
 		"DLG_GREFFIER_ECHEC_1",
@@ -86,10 +85,6 @@
 		},
 		"apres_aveu": {
 			"texte": "DLG_GREFFIER_APRES_AVEU",
-			"fin": true
-		},
-		"ferme_retour": {
-			"texte": "DLG_GREFFIER_FERME_RETOUR",
 			"fin": true
 		}
 	}
