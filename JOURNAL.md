@@ -15,6 +15,11 @@ Le plus récent en haut de chaque section.
 - 2026-12-22 : ce que Milhane aime le plus : **appuyer sur une touche pour enregistrer un souvenir**, aussi pendant une conversation (pour retenir une phrase). Il a demandé une explication simple du duel verbal.
 - 2026-12-22 : **direction validée par Milhane** (« oui on fait ça »). Voix : **texte seul pendant le développement** ; on testera plus tard une synthèse vocale libre (Piper) sur quelques scènes clés, une fois la province 1 finie. **Prototype du duel verbal validé** (« vraiment pas mal, un vrai potentiel »).
 
+- **2026-12-23 : où on en est.** Prototypes en place et testés par Milhane : mémoriser (F), duel verbal (Contredire, méfiance), lecture de documents ligne par ligne, écoute discrète en sous-titres, moments de la journée (T), infiltration (zone interdite, garde qui voit, entend, cherche ; excuses ; méfiance de la garnison). **Deux discussions ouvertes, en attente du choix de Milhane :**
+  1. **Le don et le nombre de souvenirs** : remarque de Milhane, un joueur mémoriserait tout (F partout), ce qui noie le duel verbal sous les choix ; et un héros à mémoire parfaite retient tout, il ne « choisit » pas ce qu'il retient : incohérence. Options proposées : (A) il retient tout automatiquement, F sert à **garder un souvenir « en tête »** (épinglé), en nombre limité, et seuls les souvenirs en tête sont utilisables dans « Contredire » (recommandée) ; (B) chaque mémorisation coûte (fatigue, maux de tête), limite par jour ; (C) on garde F tel quel et on ajoute seulement des filtres dans la liste.
+  2. **Le final de la province 1 : combat ou assassinat discret.** Idée de Milhane : le héros, intelligent, propose un plan d'assassinat discret si le joueur n'a pas commis de fautes ; si l'entourage du commandant se méfie, il bloque l'accès, et il faut soit l'éliminer, soit le berner. Options : (1) assassinat seul, (2) duel seul, (3) assassinat d'abord, combat seulement si ça tourne mal (recommandée).
+- 2026-12-23 : Milhane veut pouvoir reprendre avec un autre modèle : prompt de reprise écrit dans `conception/prompt_reprise_session.md`.
+
 ---
 
 ## Décisions prises
@@ -41,6 +46,7 @@ Le plus récent en haut de chaque section.
 | 2026-12-22 | **Mécanique d'enquête : mémoriser (F) + duel verbal** | Le joueur fixe des souvenirs avec F : un détail du décor (rien n'est ramassé) ou une phrase pendant un dialogue. Dans un dialogue, sur un mensonge, l'option « Contredire » permet de citer un souvenir (le héros le dit à voix haute, mot pour mot). Bon souvenir : le personnage craque. Mauvais : sa méfiance monte ; au maximum (2), il se ferme pour de bon. Les déductions automatiques (liaison de deux fiches) sont supprimées ; le mur reste un simple tableau visuel. Le héros ne commente jamais la solution : c'est le joueur qui fait le lien. |
 | 2026-12-22 | **Couverture du héros (province 1) : scribe** de l'administration militaire | Colle à la mémoire parfaite (registres, avis, comptes, documents falsifiés), à l'écoute (un employé invisible devant qui on parle) et à la future falsification. Son talent à l'épée reste **secret** : personne ne doit savoir qu'il sait se battre (sauf ses éventuels alliés), puisque sa mission est de tuer le commandant discrètement. Plus tard, il pourra changer de rôle selon les provinces ; ce sera facile à justifier. |
 | 2026-12-22 | **Lecture des documents : option B** | Le document s'ouvre en grand (registre, lettre…), ligne par ligne. Le joueur survole une ligne et appuie sur F pour la mémoriser. Toutes les lignes sont mémorisables et présentées de la même façon : rien ne signale la ligne importante. Une ligne de document peut être citée dans un duel verbal. Documents courts (10-12 lignes max). |
+| 2026-12-23 | **Règle commune à tous les personnages : la fermeture** | Méfiance au maximum : le personnage se ferme. Si on revient le voir, il nous envoie balader **une dernière fois** (réplique « retour »), puis il ne parle plus du tout (« Ne veut plus te parler »). Et chaque personnage change de réplique quand on revient le voir après un événement (comme le garde) : cohérence voulue par Milhane. |
 | 2026-12-22 | **Prévention : ordre des événements** | Remarque de Milhane : certains événements devront arriver avant d'autres (selon les rôles et les personnages), sans incohérence. À prévoir quand on construira la province 1 : conditions d'apparition (« ce dialogue, ce document, cette conversation n'existe qu'après tel drapeau »), en s'appuyant sur EtatJeu et les débuts conditionnels déjà en place. Pas urgent. |
 | 2026-12-22 | Lien du ZIP | Milhane veut le lien de téléchargement à chaque demande de test. |
 | 2026-12-22 | **Pris par un garde : option B, l'excuse du scribe** | Un dialogue s'ouvre, le joueur choisit une excuse ; la **méfiance de la garnison** monte (+1 excuse crédible, +2 excuse faible) et reste pour toute la partie. Au maximum (4), la couverture est grillée (conséquences à décider plus tard ; idée : les soupçons retombent sur le scribe à la mort du commandant). Option C (excuses fondées sur les souvenirs) gardée pour la province 1. L'infiltration sert à récolter des preuves, préparer des moments clés et, au final, abattre le commandant discrètement. |
@@ -55,6 +61,11 @@ Toujours **non décidés** (placeholders) : nom du jeu, nom/histoire/apparence d
 ---
 
 ## Fait
+
+### 2026-12-23 : Fermeture des personnages, prompt de reprise
+- Dialogues : nœud `ferme_retour` facultatif (dernière réplique quand on revient voir un personnage fermé), puis drapeau `muet:<id>` : le PNJ affiche « Ne veut plus te parler » et E ne fait plus rien.
+- Greffier : réplique « retour » après fermeture, et nouvelle réplique si on revient après ses aveux.
+- `conception/prompt_reprise_session.md` : prompt à donner au début d'une nouvelle session.
 
 ### 2026-12-22 : Infiltration minimale
 - `systemes/infiltration/zone_interdite.tscn` : zone où le scribe n'a rien à faire (marquage rouge au sol, point de sortie).

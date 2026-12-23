@@ -59,11 +59,20 @@ func ouvrir(chemin: String) -> void:
 ## aidée), sinon le début normal.
 func _noeud_de_depart() -> String:
 	if _est_ferme():
-		return _donnees["ferme"]
+		# Règle commune à tous les personnages : une fois fermé, il t'envoie
+		# balader une dernière fois si tu reviens, puis il ne te parle plus.
+		EtatJeu.ecrire(_cle("muet"), true)
+		return _donnees.get("ferme_retour", _donnees["ferme"])
 	for condition in _donnees.get("debuts_conditionnels", []):
 		if EtatJeu.lire(condition["si"], false):
 			return condition["noeud"]
 	return _donnees["debut"]
+
+
+## Vrai si ce personnage refuse désormais de parler au héros.
+## (Il s'est fermé, puis t'a envoyé balader une dernière fois.)
+static func est_muet(id_dialogue: String) -> bool:
+	return EtatJeu.lire("muet:%s" % id_dialogue, false)
 
 
 func est_actif() -> bool:

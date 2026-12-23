@@ -2,7 +2,14 @@
 	"id": "greffier_test",
 	"nom": "PNJ_GREFFIER_NOM",
 	"debut": "accueil",
+	"debuts_conditionnels": [
+		{
+			"si": "greffier_a_avoue",
+			"noeud": "apres_aveu"
+		}
+	],
 	"ferme": "ferme",
+	"ferme_retour": "ferme_retour",
 	"mefiance_max": 2,
 	"reactions_echec": [
 		"DLG_GREFFIER_ECHEC_1",
@@ -75,6 +82,14 @@
 		},
 		"partir": {
 			"texte": "DLG_GREFFIER_PARTIR",
+			"fin": true
+		},
+		"apres_aveu": {
+			"texte": "DLG_GREFFIER_APRES_AVEU",
+			"fin": true
+		},
+		"ferme_retour": {
+			"texte": "DLG_GREFFIER_FERME_RETOUR",
 			"fin": true
 		}
 	}

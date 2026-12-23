@@ -136,3 +136,6 @@ DLG_GARDE_REPRIS2,"Toi. Encore. C'est la dernière fois que je te le dis : la pr
 DLG_GARDE_REPONSE_PLI_3,"Assez avec tes plis. Dehors, et que je ne te revoie plus."
 DLG_GARDE_REPONSE_GREFFIER_3,J'ai demandé au greffier. Il ne t'a jamais envoyé. Dehors.
 DLG_GARDE_REPONSE_PERDU_3,"Perdu… Tu te perds toujours du côté du bureau du commandant. Étrange, non ?"
+INVITE_NE_PARLE_PLUS,Ne veut plus te parler
+DLG_GREFFIER_APRES_AVEU,"Je vous ai tout dit. Laissez-moi, je vous en prie… Et ne répétez à personne que ça vient de moi."
+DLG_GREFFIER_FERME_RETOUR,"Encore vous ? Je vous ai dit de sortir. Disparaissez, et ne remettez plus les pieds dans ce bureau."
